@@ -3,707 +3,462 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PromptVault — AI Prompt Gallery</title>
+  <title>PromptVault — AI Prompt Gallery &amp; Photo Generator</title>
+  <meta name="description" content="Discover AI images and the prompts behind them. Copy any prompt in one tap, or put yourself in the scene with your own photo. Free on Android." />
+  <meta property="og:title" content="PromptVault — The prompt behind the image" />
+  <meta property="og:description" content="Browse AI art, copy the exact prompt, and generate yourself into any scene. Free on Android." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0A0907" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>" />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
     :root {
-      --bg: #0A0907;
-      --card: #121008;
-      --border: #1E1A12;
-      --border-2: #2A2318;
-      --text: #F0EAE0;
-      --sub: #A89880;
-      --muted: #5A4E3E;
-      --accent: #D97706;
-      --accent-light: #F5A623;
-      --accent-dim: #1E1408;
-      --glow: rgba(217,119,6,0.15);
+      --bg: #0A0907; --card: #121008; --card-2: #17130B; --border: #1E1A12; --border-2: #2A2318;
+      --text: #F0EAE0; --sub: #A89880; --muted: #6A5D4B;
+      --accent: #D97706; --accent-light: #F5A623; --accent-pale: #FFC880; --accent-dim: #1E1408;
+      --serif: 'Libre Caslon Text', Georgia, serif; --mono: 'JetBrains Mono', monospace;
+      /* gradient "art" used in the mockups */
+      --art-1: linear-gradient(160deg, #F5A623 0%, #B45309 35%, #3B1A08 70%, #120A04 100%);
+      --art-2: linear-gradient(170deg, #2B1B4A 0%, #6D2E6B 45%, #E0745A 80%, #F5B36B 100%);
+      --art-3: linear-gradient(160deg, #0E2A2E 0%, #1F5B57 45%, #C9A15A 100%);
+      --art-4: linear-gradient(165deg, #3A0D12 0%, #8C1D24 45%, #F08A3C 100%);
+      --art-5: linear-gradient(160deg, #101A3A 0%, #2D3F8C 50%, #9BB2F0 100%);
+      --art-6: linear-gradient(160deg, #2A1A05 0%, #7A4B0E 45%, #F2C46B 100%);
     }
-
-    body {
-      font-family: 'Hanken Grotesk', -apple-system, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-      overflow-x: hidden;
-    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Hanken Grotesk', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+    a { color: inherit; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
 
     /* NAV */
-    nav {
-      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 0 24px; height: 60px;
-      background: rgba(10,9,7,0.8);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-    .nav-logo {
-      display: flex; align-items: center; gap: 10px;
-      text-decoration: none;
-    }
-    .nav-logo-mark {
-      width: 32px; height: 32px;
-      background: var(--accent);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-size: 16px; color: #fff;
-    }
-    .nav-logo-text {
-      font-family: 'Libre Caslon Text', serif;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-      letter-spacing: -0.3px;
-    }
-    .nav-links { display: flex; align-items: center; gap: 8px; }
-    .nav-link {
-      color: var(--sub);
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 500;
-      padding: 6px 12px;
-      border-radius: 8px;
-      transition: color .2s, background .2s;
-    }
+    nav { position: fixed; inset: 0 0 auto 0; z-index: 100; height: 60px; background: rgba(10,9,7,0.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    nav .wrap { height: 100%; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .logo-mark { width: 32px; height: 32px; background: var(--accent); border-radius: 9px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 16px; }
+    .logo-text { font-family: var(--serif); font-size: 17px; font-weight: 700; letter-spacing: -0.3px; }
+    .nav-links { display: flex; align-items: center; gap: 4px; }
+    .nav-link { color: var(--sub); text-decoration: none; font-size: 13px; font-weight: 500; padding: 6px 12px; border-radius: 8px; transition: color .2s, background .2s; }
     .nav-link:hover { color: var(--text); background: var(--card); }
-    .nav-cta {
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 8px 18px;
-      border-radius: 10px;
-      transition: opacity .2s;
-    }
+    .nav-cta { background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 8px 18px; border-radius: 10px; margin-left: 8px; transition: opacity .2s; }
     .nav-cta:hover { opacity: .85; }
 
-    /* HERO */
-    .hero {
-      min-height: 100vh;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 120px 24px 80px;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: '';
-      position: absolute; inset: 0;
-      background:
-        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(217,119,6,0.18) 0%, transparent 60%),
-        radial-gradient(ellipse 40% 30% at 20% 80%, rgba(217,119,6,0.06) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .hero-eyebrow {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: var(--accent-dim);
-      border: 1px solid rgba(217,119,6,0.3);
-      border-radius: 20px;
-      padding: 5px 14px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent-light);
-      margin-bottom: 28px;
-    }
-    .hero-eyebrow::before { content: '◈'; font-size: 10px; }
-    .hero-title {
-      font-family: 'Libre Caslon Text', serif;
-      font-size: clamp(3rem, 9vw, 5.5rem);
-      font-weight: 700;
-      letter-spacing: -2px;
-      line-height: 1.0;
-      margin-bottom: 24px;
-      max-width: 700px;
-    }
-    .hero-title .gold {
-      background: linear-gradient(100deg, #D97706 20%, #F5A623 60%, #FFC880 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hero-sub {
-      font-size: 1.05rem;
-      color: var(--sub);
-      max-width: 460px;
-      margin: 0 auto 48px;
-      line-height: 1.7;
-    }
-    .hero-btns { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 72px; }
-    .btn-primary {
-      background: var(--accent);
-      color: #fff;
-      text-decoration: none;
-      padding: 14px 32px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 14px;
-      transition: opacity .2s, transform .15s;
-      box-shadow: 0 4px 24px rgba(217,119,6,0.3);
-    }
-    .btn-primary:hover { opacity: .88; transform: translateY(-1px); }
-    .btn-ghost {
-      border: 1px solid var(--border-2);
-      color: var(--sub);
-      text-decoration: none;
-      padding: 14px 28px;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 500;
-      transition: border-color .2s, color .2s;
-    }
+    /* BUTTONS / LABELS */
+    .btn-primary { display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: #fff; text-decoration: none; padding: 14px 28px; border-radius: 12px; font-weight: 700; font-size: 15px; box-shadow: 0 6px 28px rgba(217,119,6,0.32); transition: transform .15s, opacity .2s; }
+    .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-primary svg { width: 18px; height: 18px; }
+    .btn-ghost { display: inline-flex; align-items: center; border: 1px solid var(--border-2); color: var(--sub); text-decoration: none; padding: 14px 24px; border-radius: 12px; font-size: 14px; font-weight: 500; transition: border-color .2s, color .2s; }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent-light); }
+    .pill { display: inline-flex; align-items: center; gap: 8px; background: var(--accent-dim); border: 1px solid rgba(217,119,6,0.32); border-radius: 20px; padding: 5px 14px; font-family: var(--mono); font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-light); }
+    .eyebrow { font-family: var(--mono); font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-light); margin-bottom: 12px; }
+    .h2 { font-family: var(--serif); font-size: clamp(1.9rem, 4.2vw, 2.7rem); font-weight: 700; letter-spacing: -1px; line-height: 1.1; margin-bottom: 14px; }
+    .gold { background: linear-gradient(100deg, #D97706 10%, #F5A623 55%, #FFC880 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { color: var(--sub); font-size: 1rem; line-height: 1.75; max-width: 520px; }
 
-    /* PHONE MOCKUP */
-    .phone-wrap {
-      position: relative;
-      display: flex; gap: 16px; align-items: flex-end; justify-content: center;
-      flex-wrap: wrap;
-    }
-    .mock-phone {
-      background: var(--card);
-      border: 1px solid var(--border-2);
-      border-radius: 28px;
-      overflow: hidden;
-      flex-shrink: 0;
-      box-shadow: 0 32px 64px rgba(0,0,0,0.6), 0 0 0 1px var(--border);
-      position: relative;
-    }
-    .mock-phone.main { width: 200px; }
-    .mock-phone.side { width: 155px; opacity: 0.7; }
-    .mock-screen {
-      padding: 14px 12px;
-      display: flex; flex-direction: column; gap: 8px;
-    }
-    .mock-header {
-      display: flex; align-items: center; justify-content: space-between;
-      padding-bottom: 10px;
-      border-bottom: 1px solid var(--border);
-    }
-    .mock-logo { font-family: 'Libre Caslon Text', serif; font-size: 13px; font-weight: 700; color: var(--text); }
-    .mock-badge {
-      background: var(--accent-dim);
-      border: 1px solid rgba(217,119,6,0.25);
-      border-radius: 6px;
-      padding: 2px 7px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 7px;
-      color: var(--accent-light);
-      letter-spacing: 1px;
-    }
-    .mock-img {
-      border-radius: 12px;
-      overflow: hidden;
-      background: linear-gradient(145deg, #1E1810 0%, #0D0A06 100%);
-      display: flex; align-items: flex-end;
-      position: relative;
-    }
-    .mock-img.tall { height: 140px; }
-    .mock-img.mid { height: 108px; }
-    .mock-img-overlay {
-      padding: 8px 10px;
-      background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
-      width: 100%;
-    }
-    .mock-tag { font-family: 'JetBrains Mono', monospace; font-size: 7px; color: var(--accent-light); letter-spacing: 1.5px; text-transform: uppercase; }
-    .mock-model { font-family: 'JetBrains Mono', monospace; font-size: 7px; color: var(--muted); margin-top: 1px; }
-    .mock-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-    .mock-grid-item {
-      border-radius: 10px;
-      background: linear-gradient(145deg, #1A1510, #0D0A06);
-      height: 64px;
-      border: 1px solid var(--border);
-    }
+    /* HERO */
+    .hero { position: relative; padding: 128px 0 72px; overflow: hidden; }
+    .hero::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(ellipse 70% 55% at 70% 0%, rgba(217,119,6,0.20), transparent 60%),
+                  radial-gradient(ellipse 45% 35% at 5% 90%, rgba(217,119,6,0.07), transparent 60%); }
+    .hero-grid { position: relative; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; }
+    .hero h1 { font-family: var(--serif); font-size: clamp(2.8rem, 7.5vw, 5rem); font-weight: 700; letter-spacing: -2px; line-height: 1.02; margin: 24px 0 22px; }
+    .hero .lead { margin-bottom: 34px; font-size: 1.08rem; }
+    .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 34px; }
+    .hero-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; color: var(--muted); font-size: 13px; }
+    .hero-facts span::before { content: '✓'; color: var(--accent-light); margin-right: 7px; font-weight: 700; }
 
-    /* GENERATE FEATURE HIGHLIGHT */
-    .generate-section {
-      max-width: 1040px; margin: 0 auto;
-      padding: 100px 24px;
-    }
-    .generate-inner {
-      background: linear-gradient(135deg, var(--card) 0%, #0F0B05 100%);
-      border: 1px solid rgba(217,119,6,0.2);
-      border-radius: 28px;
-      padding: 56px 48px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .generate-inner::before {
-      content: '';
-      position: absolute;
-      top: -60px; right: -60px;
-      width: 300px; height: 300px;
-      background: radial-gradient(circle, rgba(217,119,6,0.12) 0%, transparent 70%);
-      pointer-events: none;
-    }
-    .new-pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      background: rgba(217,119,6,0.15);
-      border: 1px solid rgba(217,119,6,0.35);
-      border-radius: 20px;
-      padding: 4px 12px;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      color: var(--accent-light);
-      margin-bottom: 20px;
-    }
-    .generate-title {
-      font-family: 'Libre Caslon Text', serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
-      font-weight: 700;
-      letter-spacing: -1px;
-      line-height: 1.1;
-      margin-bottom: 16px;
-      color: var(--text);
-    }
-    .generate-title .gold {
-      background: linear-gradient(90deg, #D97706, #F5A623);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-    }
-    .generate-desc { color: var(--sub); font-size: 0.93rem; line-height: 1.75; margin-bottom: 28px; }
-    .generate-steps { display: flex; flex-direction: column; gap: 12px; }
-    .step {
-      display: flex; align-items: center; gap: 12px;
-      background: rgba(255,255,255,0.02);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px 14px;
-    }
-    .step-num {
-      width: 26px; height: 26px; flex-shrink: 0;
-      background: var(--accent-dim);
-      border: 1px solid rgba(217,119,6,0.3);
-      border-radius: 8px;
-      display: flex; align-items: center; justify-content: center;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 10px;
-      color: var(--accent-light);
-      font-weight: 700;
-    }
-    .step-text { font-size: 13px; color: var(--sub); }
-    .step-text strong { color: var(--text); font-weight: 600; }
+    /* PHONE */
+    .phones { position: relative; display: flex; justify-content: center; align-items: flex-end; gap: 0; }
+    .phone { width: 252px; background: var(--bg); border: 1px solid var(--border-2); border-radius: 34px; padding: 8px; box-shadow: 0 40px 80px rgba(0,0,0,0.65), 0 0 0 1px #000; position: relative; flex-shrink: 0; }
+    .phone.back { width: 210px; transform: translateX(34px) rotate(-6deg); opacity: .85; margin-bottom: 26px; z-index: 0; }
+    .phone.front { z-index: 1; }
+    .screen { background: #0C0A07; border-radius: 27px; overflow: hidden; height: 500px; position: relative; }
+    .phone.back .screen { height: 420px; }
 
-    /* Generate mock UI */
-    .gen-mock {
-      background: var(--bg);
-      border: 1px solid var(--border-2);
-      border-radius: 24px;
-      overflow: hidden;
-      box-shadow: 0 24px 48px rgba(0,0,0,0.5);
-    }
-    .gen-mock-header {
-      background: var(--card);
-      border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
-      display: flex; align-items: center; gap: 10px;
-    }
-    .gen-mock-back { color: var(--sub); font-size: 18px; line-height: 1; }
-    .gen-mock-title { font-family: 'Libre Caslon Text', serif; font-size: 15px; font-weight: 700; color: var(--text); flex: 1; }
-    .gen-mock-quota {
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 4px 8px;
-      text-align: center;
-    }
-    .gen-mock-quota span:first-child { font-family: 'Libre Caslon Text', serif; font-size: 15px; font-weight: 700; color: var(--text); display: block; line-height: 1; }
-    .gen-mock-quota span:last-child { font-family: 'JetBrains Mono', monospace; font-size: 7px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
-    .gen-mock-body { padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .gen-mock-prompt {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-    }
-    .gen-mock-lbl { font-family: 'JetBrains Mono', monospace; font-size: 7px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 5px; }
-    .gen-mock-text { font-family: 'Libre Caslon Text', serif; font-size: 10px; color: var(--sub); line-height: 1.6; }
-    .gen-mock-photo {
-      border: 1.5px dashed var(--border-2);
-      border-radius: 16px;
-      height: 120px;
-      display: flex; align-items: center; justify-content: center;
-      flex-direction: column; gap: 5px;
-      background: var(--card);
-      position: relative; overflow: hidden;
-    }
-    .gen-mock-photo-fill {
-      position: absolute; inset: 0;
-      background: linear-gradient(145deg, #1E1810 0%, #0D0A06 100%);
-      display: flex; align-items: flex-end;
-    }
-    .gen-mock-photo-fill-inner { padding: 10px 12px; background: linear-gradient(to top, rgba(0,0,0,0.7), transparent); width: 100%; }
-    .gen-mock-change { font-size: 9px; color: #fff; font-weight: 600; background: rgba(0,0,0,0.55); border-radius: 6px; padding: 3px 8px; display: inline-block; }
-    .gen-mock-btn {
-      background: var(--accent);
-      border-radius: 12px;
-      padding: 13px;
-      text-align: center;
-      font-weight: 700;
-      font-size: 11px;
-      color: #fff;
-      letter-spacing: 0.3px;
-    }
+    /* discover screen */
+    .d-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 14px 8px; }
+    .d-title { font-family: var(--serif); font-weight: 700; font-size: 19px; letter-spacing: -0.4px; }
+    .d-icons { display: flex; gap: 8px; }
+    .d-icon { width: 26px; height: 26px; border-radius: 8px; border: 1px solid var(--border-2); display: flex; align-items: center; justify-content: center; color: var(--sub); font-size: 11px; }
+    .stories { display: flex; gap: 9px; padding: 6px 14px 10px; overflow: hidden; }
+    .story { display: flex; flex-direction: column; align-items: center; gap: 4px; flex-shrink: 0; }
+    .ring { width: 46px; height: 46px; border-radius: 50%; padding: 2px; background: conic-gradient(#F5A623, #D97706, #FFC880, #F5A623); }
+    .ring.seen { background: #3A3428; }
+    .ring i { display: block; width: 100%; height: 100%; border-radius: 50%; border: 2px solid #0C0A07; }
+    .story small { font-family: var(--mono); font-size: 7px; color: var(--muted); }
+    .chips { display: flex; gap: 6px; padding: 2px 14px 10px; }
+    .chip { font-size: 9px; font-weight: 600; padding: 5px 10px; border-radius: 20px; border: 1px solid var(--border-2); color: var(--sub); }
+    .chip.on { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .masonry { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 10px; }
+    .col { display: flex; flex-direction: column; gap: 6px; }
+    .tile { border-radius: 12px; position: relative; overflow: hidden; }
+    .tile b { position: absolute; left: 7px; bottom: 6px; font-family: var(--mono); font-size: 6.5px; letter-spacing: 1px; text-transform: uppercase; color: #fff; background: rgba(0,0,0,0.45); padding: 2px 6px; border-radius: 5px; font-weight: 500; }
+    .tabbar { position: absolute; left: 0; right: 0; bottom: 0; height: 50px; background: rgba(12,10,7,0.96); border-top: 1px solid var(--border); display: flex; justify-content: space-around; align-items: center; }
+    .tab { font-size: 8px; color: var(--muted); font-weight: 600; padding: 5px 9px; border-radius: 12px; }
+    .tab.on { background: rgba(245,166,35,0.16); color: var(--accent-light); }
 
-    /* FESTIVALS FEATURE */
-    .festivals-section {
-      max-width: 1040px; margin: 0 auto;
-      padding: 0 24px 100px;
-    }
-    .festivals-inner {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 28px;
-      padding: 56px 48px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 56px;
-      align-items: center;
-    }
-    .festivals-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .fest-card {
-      border-radius: 16px;
-      background: var(--bg);
-      border: 1px solid var(--border-2);
-      overflow: hidden;
-    }
-    .fest-preview { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
-    .fest-img { height: 48px; background: linear-gradient(145deg, #1E1810, #0D0A06); }
-    .fest-img:nth-child(2) { background: linear-gradient(145deg, #0E1A10, #060D08); }
-    .fest-img:nth-child(3) { background: linear-gradient(145deg, #0D0E1A, #06080D); }
-    .fest-img:nth-child(4) { background: linear-gradient(145deg, #1A0D0E, #0D0607); }
-    .fest-info { padding: 8px 10px; }
-    .fest-name { font-size: 10px; font-weight: 600; color: var(--text); margin-bottom: 2px; }
-    .fest-count { font-family: 'JetBrains Mono', monospace; font-size: 8px; color: var(--muted); }
+    /* story screen (back phone) */
+    .st-bars { position: absolute; top: 10px; left: 10px; right: 10px; display: flex; gap: 3px; z-index: 2; }
+    .st-bars i { flex: 1; height: 2px; border-radius: 2px; background: rgba(255,255,255,0.35); }
+    .st-bars i.done { background: #fff; }
+    .st-img { position: absolute; inset: 0; background: var(--art-2); }
+    .st-meta { position: absolute; top: 22px; left: 12px; display: flex; align-items: center; gap: 7px; z-index: 2; color: #fff; font-size: 9px; font-weight: 600; }
+    .st-meta i { width: 20px; height: 20px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-style: normal; font-size: 9px; }
+    .st-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 40px 14px 16px; background: linear-gradient(to top, rgba(0,0,0,0.85), transparent); color: #fff; font-family: var(--serif); font-size: 10px; line-height: 1.5; }
+    .st-cap span { display: inline-block; margin-top: 8px; font-family: 'Hanken Grotesk', sans-serif; font-weight: 700; font-size: 9px; background: var(--accent); padding: 6px 12px; border-radius: 9px; }
 
-    /* FEATURES GRID */
-    .features-section { padding: 0 24px 96px; max-width: 1040px; margin: 0 auto; }
-    .section-eyebrow {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 9px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
-      color: var(--accent-light);
-      margin-bottom: 12px;
-    }
-    .section-title {
-      font-family: 'Libre Caslon Text', serif;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      font-weight: 700;
-      letter-spacing: -1px;
-      margin-bottom: 12px;
-    }
-    .section-sub { color: var(--sub); font-size: 0.9rem; margin-bottom: 48px; max-width: 500px; }
-    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .feature {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px 22px;
-      transition: border-color .2s;
-    }
-    .feature:hover { border-color: var(--border-2); }
-    .feature-icon { font-size: 22px; margin-bottom: 14px; color: var(--accent-light); }
-    .feature-title { font-weight: 700; font-size: 14px; margin-bottom: 6px; color: var(--text); }
-    .feature-desc { font-size: 12px; color: var(--sub); line-height: 1.65; }
+    /* SECTIONS */
+    section { padding: 88px 0; }
+    .rule { border: none; border-top: 1px solid var(--border); }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+    .panel { background: linear-gradient(135deg, var(--card) 0%, #0F0B05 100%); border: 1px solid rgba(217,119,6,0.2); border-radius: 28px; padding: 52px 48px; position: relative; overflow: hidden; }
+    .panel::before { content: ''; position: absolute; top: -80px; right: -80px; width: 320px; height: 320px; background: radial-gradient(circle, rgba(217,119,6,0.12), transparent 70%); pointer-events: none; }
+    .panel.plain { background: var(--card); border-color: var(--border); }
+    .panel.plain::before { display: none; }
+    .steps { display: flex; flex-direction: column; gap: 10px; margin-top: 26px; }
+    .step { display: flex; align-items: center; gap: 12px; background: rgba(255,255,255,0.02); border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px; }
+    .step-n { width: 28px; height: 28px; flex-shrink: 0; background: var(--accent-dim); border: 1px solid rgba(217,119,6,0.3); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 11px; color: var(--accent-light); font-weight: 700; }
+    .step p { font-size: 13.5px; color: var(--sub); }
+    .step strong { color: var(--text); font-weight: 600; }
 
-    /* DIVIDER */
-    .divider-full { border: none; border-top: 1px solid var(--border); margin: 0; }
+    /* generate mock */
+    .gen { background: var(--bg); border: 1px solid var(--border-2); border-radius: 24px; overflow: hidden; box-shadow: 0 24px 48px rgba(0,0,0,0.5); max-width: 360px; margin: 0 auto; width: 100%; position: relative; }
+    .gen-head { background: var(--card); border-bottom: 1px solid var(--border); padding: 14px 16px; display: flex; align-items: center; gap: 10px; }
+    .gen-head .t { font-family: var(--serif); font-size: 15px; font-weight: 700; flex: 1; }
+    .quota { border: 1px solid var(--border-2); border-radius: 9px; padding: 4px 10px; text-align: center; line-height: 1.1; }
+    .quota b { display: block; font-family: var(--serif); font-size: 15px; }
+    .quota small { font-family: var(--mono); font-size: 7px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+    .gen-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .lbl { font-family: var(--mono); font-size: 8px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+    .prompt-box { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px; font-family: var(--serif); font-size: 11px; color: var(--sub); line-height: 1.6; }
+    .swap { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
+    .swap .ph { height: 140px; border-radius: 14px; position: relative; overflow: hidden; }
+    .swap .ph.you { background: linear-gradient(160deg, #3A3328, #1C1812); border: 1.5px dashed var(--border-2); display: flex; align-items: center; justify-content: center; }
+    .swap .ph.you svg { width: 44px; height: 44px; color: #5A4E3E; }
+    .swap .ph.out { background: var(--art-4); }
+    .swap .ph em { position: absolute; left: 8px; bottom: 8px; font-style: normal; font-family: var(--mono); font-size: 7px; letter-spacing: 1px; text-transform: uppercase; color: #fff; background: rgba(0,0,0,0.5); padding: 3px 7px; border-radius: 5px; }
+    .swap .arrow { color: var(--accent-light); font-size: 18px; }
+    .gen-btn { background: var(--accent); border-radius: 12px; padding: 13px; text-align: center; font-weight: 700; font-size: 12px; color: #fff; letter-spacing: .3px; }
+    .gen-row { display: flex; gap: 8px; }
+    .gen-row div { flex: 1; text-align: center; border: 1px solid var(--border-2); border-radius: 10px; padding: 9px; font-size: 10.5px; font-weight: 600; color: var(--sub); }
 
-    /* FOOTER */
-    footer {
-      padding: 32px 24px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 12px;
-    }
-    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; }
-    footer a { color: var(--accent-light); text-decoration: none; }
-    footer a:hover { text-decoration: underline; }
+    /* stories strip */
+    .story-strip { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 30px; }
+    .story-strip .story small { font-size: 9px; }
+    .story-strip .ring { width: 66px; height: 66px; padding: 3px; }
+    .story-strip .ring i { border-width: 3px; border-color: var(--card); }
+
+    /* festivals */
+    .fest-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .fest { border-radius: 16px; background: var(--bg); border: 1px solid var(--border-2); overflow: hidden; }
+    .fest .pv { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+    .fest .pv i { height: 56px; display: block; }
+    .fest .info { padding: 9px 11px; display: flex; align-items: center; gap: 8px; }
+    .fest .info span { font-size: 16px; }
+    .fest .name { font-size: 12px; font-weight: 600; }
+    .fest .meta { font-family: var(--mono); font-size: 8px; color: var(--muted); letter-spacing: .5px; }
+    .fest .top { font-family: var(--mono); font-size: 7px; color: var(--accent-light); border: 1px solid rgba(217,119,6,0.35); border-radius: 5px; padding: 1px 5px; margin-left: auto; }
+
+    /* features */
+    .features { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; margin-top: 44px; }
+    .feature { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px 22px; transition: border-color .2s, transform .2s; }
+    .feature:hover { border-color: var(--border-2); transform: translateY(-2px); }
+    .f-icon { width: 38px; height: 38px; border-radius: 11px; background: var(--accent-dim); border: 1px solid rgba(217,119,6,0.25); display: flex; align-items: center; justify-content: center; color: var(--accent-light); margin-bottom: 16px; }
+    .f-icon svg { width: 19px; height: 19px; }
+    .feature h3 { font-size: 14.5px; font-weight: 700; margin-bottom: 6px; }
+    .feature p { font-size: 13px; color: var(--sub); line-height: 1.65; }
+
+    /* privacy band */
+    .promise { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 36px; }
+    .promise div { border-top: 2px solid var(--accent); padding-top: 16px; }
+    .promise h4 { font-family: var(--serif); font-size: 17px; margin-bottom: 6px; }
+    .promise p { font-size: 13px; color: var(--sub); }
+
+    /* faq */
+    .faq { max-width: 760px; margin: 36px auto 0; }
+    details { border-bottom: 1px solid var(--border); padding: 18px 2px; }
+    summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; font-weight: 600; font-size: 15px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: '+'; color: var(--accent-light); font-size: 20px; line-height: 1; transition: transform .2s; }
+    details[open] summary::after { transform: rotate(45deg); }
+    details p { color: var(--sub); font-size: 14px; margin-top: 10px; line-height: 1.7; }
+
+    /* cta */
+    .cta { text-align: center; }
+    .cta .panel { padding: 64px 32px; }
+    .cta .lead { margin: 0 auto 30px; }
+
+    footer { padding: 36px 0 40px; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 12px; }
+    .f-links { display: flex; gap: 20px; flex-wrap: wrap; justify-content: center; margin: 12px 0; }
+    .f-links a { color: var(--accent-light); text-decoration: none; }
+    .f-links a:hover { text-decoration: underline; }
 
     /* RESPONSIVE */
-    @media (max-width: 700px) {
-      .generate-inner, .festivals-inner { grid-template-columns: 1fr; padding: 36px 24px; gap: 36px; }
-      .gen-mock, .festivals-grid { display: none; }
-      nav .nav-link { display: none; }
-      .hero-title { letter-spacing: -1px; }
+    @media (max-width: 900px) {
+      .hero-grid, .split { grid-template-columns: 1fr; gap: 44px; }
+      .hero { padding-top: 104px; text-align: center; }
+      .hero .lead { margin-left: auto; margin-right: auto; }
+      .hero-btns, .hero-facts { justify-content: center; }
+      .split.flip > :first-child { order: 2; }
+      .promise { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .nav-link { display: none; }
+      section { padding: 64px 0; }
+      .panel { padding: 36px 20px; border-radius: 22px; }
+      .phone.back { display: none; }
+      .phone { width: 236px; }
+      .screen { height: 470px; }
+      .promise { grid-template-columns: 1fr; }
+      .story-strip .ring { width: 56px; height: 56px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- NAV -->
   <nav>
-    <a class="nav-logo" href="#">
-      <div class="nav-logo-mark">◈</div>
-      <span class="nav-logo-text">PromptVault</span>
-    </a>
-    <div class="nav-links">
-      <a href="#features" class="nav-link">Features</a>
-      <a href="privacy.html" class="nav-link">Privacy</a>
-      <a href="https://play.google.com/store/apps/details?id=io.promptvault.app" class="nav-cta" target="_blank">Get the app</a>
+    <div class="wrap">
+      <a class="logo" href="#"><span class="logo-mark">◈</span><span class="logo-text">PromptVault</span></a>
+      <div class="nav-links">
+        <a href="#generate" class="nav-link">Generate</a>
+        <a href="#features" class="nav-link">Features</a>
+        <a href="#faq" class="nav-link">FAQ</a>
+        <a href="privacy.html" class="nav-link">Privacy</a>
+        <a href="https://play.google.com/store/apps/details?id=io.promptvault.app" class="nav-cta" target="_blank" rel="noopener">Get the app</a>
+      </div>
     </div>
   </nav>
 
   <!-- HERO -->
-  <section class="hero">
-    <div class="hero-eyebrow">AI Prompt Gallery · Android</div>
-    <h1 class="hero-title">The <span class="gold">prompt</span><br>behind the image.</h1>
-    <p class="hero-sub">A curated gallery of AI-generated art. Tap to reveal the prompt, copy it, and create — or put yourself in the scene.</p>
-    <div class="hero-btns">
-      <a href="https://play.google.com/store/apps/details?id=io.promptvault.app" class="btn-primary" target="_blank">▶  Get on Google Play</a>
-      <a href="privacy.html" class="btn-ghost">Privacy Policy</a>
-    </div>
-
-    <!-- Phone mockup -->
-    <div class="phone-wrap">
-      <div class="mock-phone side" style="margin-bottom:24px">
-        <div class="mock-screen">
-          <div class="mock-header">
-            <span class="mock-logo">GENERATE</span>
-            <span class="mock-badge">FLUX.2</span>
-          </div>
-          <div class="mock-img mid" style="margin-top:4px">
-            <div class="mock-img-overlay">
-              <div class="mock-tag">Portrait</div>
-              <div class="mock-model">Reference photo</div>
-            </div>
-          </div>
-          <div style="background:#D97706;border-radius:10px;padding:10px;text-align:center;font-size:9px;font-weight:700;color:#fff;margin-top:4px">▶ Watch 2 Ads & Generate</div>
-        </div>
-      </div>
-
-      <div class="mock-phone main">
-        <div class="mock-screen">
-          <div class="mock-header">
-            <span class="mock-logo">PromptVault</span>
-            <span class="mock-badge">◈ 2×2</span>
-          </div>
-          <div class="mock-img tall">
-            <div class="mock-img-overlay">
-              <div class="mock-tag">Cinematic</div>
-              <div class="mock-model">Midjourney v6</div>
-            </div>
-          </div>
-          <div class="mock-grid">
-            <div class="mock-grid-item"></div>
-            <div class="mock-grid-item"></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="mock-phone side" style="margin-bottom:24px">
-        <div class="mock-screen">
-          <div class="mock-header">
-            <span class="mock-logo">Festivals</span>
-            <span class="mock-badge">NEW</span>
-          </div>
-          <div class="mock-grid" style="margin-top:6px">
-            <div class="mock-grid-item" style="height:52px;border-radius:10px"></div>
-            <div class="mock-grid-item" style="height:52px;border-radius:10px"></div>
-            <div class="mock-grid-item" style="height:52px;border-radius:10px"></div>
-            <div class="mock-grid-item" style="height:52px;border-radius:10px"></div>
-          </div>
-          <div style="height:32px;background:var(--border);border-radius:10px;margin-top:6px"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <hr class="divider-full">
-
-  <!-- GENERATE FEATURE -->
-  <section class="generate-section">
-    <div class="generate-inner">
+  <header class="hero">
+    <div class="wrap hero-grid">
       <div>
-        <div class="new-pill">✦ New Feature</div>
-        <h2 class="generate-title">Put yourself<br>in <span class="gold">any scene.</span></h2>
-        <p class="generate-desc">Upload your photo and let AI swap you into the prompt's world. Powered by FLUX.2 Klein — free to use, just watch two short ads.</p>
-        <div class="generate-steps">
-          <div class="step">
-            <div class="step-num">1</div>
-            <div class="step-text"><strong>Pick a prompt</strong> from the gallery that you love</div>
-          </div>
-          <div class="step">
-            <div class="step-num">2</div>
-            <div class="step-text"><strong>Tap "Generate with my photo"</strong> and choose a selfie</div>
-          </div>
-          <div class="step">
-            <div class="step-num">3</div>
-            <div class="step-text"><strong>Watch 2 short ads</strong> — then your image is generated</div>
-          </div>
+        <span class="pill">◈ AI Prompt Gallery · Android</span>
+        <h1>The <span class="gold">prompt</span><br>behind the image.</h1>
+        <p class="lead">Scroll hundreds of hand-picked AI images, copy the exact prompt in one tap, or upload a selfie and put yourself in the scene.</p>
+        <div class="hero-btns">
+          <a href="https://play.google.com/store/apps/details?id=io.promptvault.app" class="btn-primary" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.6 2.2c-.3.3-.4.7-.4 1.2v17.2c0 .5.1.9.4 1.2l.1.1 9.6-9.6v-.2L4.7 2.1l-.1.1zm12.9 12.6-3.2-3.2v-.2l3.2-3.2.1.1 3.8 2.2c1.1.6 1.1 1.6 0 2.2l-3.8 2.2-.1-.1zm-.1.1L14.1 11.6 4.6 21.8c.4.4.9.4 1.6.1l11.2-6.9M17.4 8.3 6.2 1.8C5.5 1.4 5 1.5 4.6 1.9l9.5 9.6 3.3-3.2z"/></svg>
+            Get it on Google Play
+          </a>
+          <a href="#generate" class="btn-ghost">See how it works</a>
         </div>
+        <div class="hero-facts"><span>Free</span><span>No sign-up</span><span>New prompts daily</span></div>
       </div>
-      <div class="gen-mock">
-        <div class="gen-mock-header">
-          <span class="gen-mock-back">←</span>
-          <span class="gen-mock-title">GENERATE</span>
-          <div class="gen-mock-quota">
-            <span>2</span>
-            <span>left</span>
+
+      <div class="phones" aria-hidden="true">
+        <!-- Story viewer -->
+        <div class="phone back">
+          <div class="screen">
+            <div class="st-img"></div>
+            <div class="st-bars"><i class="done"></i><i class="done"></i><i></i><i></i></div>
+            <div class="st-meta"><i>◈</i> New prompt · 2h</div>
+            <div class="st-cap">Golden-hour couple portrait on a rooftop, warm film tones, soft city bokeh…<br><span>✦ Try with my photo</span></div>
           </div>
         </div>
-        <div class="gen-mock-body">
-          <div class="gen-mock-prompt">
-            <div class="gen-mock-lbl">Prompt</div>
-            <div class="gen-mock-text">A cinematic portrait at golden hour, dramatic mountain backdrop, 8K photography…</div>
-          </div>
-          <div class="gen-mock-lbl" style="margin-bottom:-4px">Your Photo</div>
-          <div class="gen-mock-photo">
-            <div class="gen-mock-photo-fill">
-              <div class="gen-mock-photo-fill-inner">
-                <span class="gen-mock-change">Change</span>
+        <!-- Discover -->
+        <div class="phone front">
+          <div class="screen">
+            <div class="d-head">
+              <span class="d-title">Discover</span>
+              <div class="d-icons"><span class="d-icon">☾</span><span class="d-icon">▦</span></div>
+            </div>
+            <div class="stories">
+              <div class="story"><span class="ring"><i style="background:var(--art-1)"></i></span><small>1h</small></div>
+              <div class="story"><span class="ring"><i style="background:var(--art-2)"></i></span><small>3h</small></div>
+              <div class="story"><span class="ring"><i style="background:var(--art-3)"></i></span><small>5h</small></div>
+              <div class="story"><span class="ring seen"><i style="background:var(--art-5)"></i></span><small>9h</small></div>
+              <div class="story"><span class="ring seen"><i style="background:var(--art-6)"></i></span><small>14h</small></div>
+            </div>
+            <div class="chips"><span class="chip on">Latest ▾</span><span class="chip">All types ▾</span></div>
+            <div class="masonry">
+              <div class="col">
+                <div class="tile" style="height:150px;background:var(--art-1)"><b>Couple</b></div>
+                <div class="tile" style="height:104px;background:var(--art-3)"><b>Boys</b></div>
+                <div class="tile" style="height:120px;background:var(--art-5)"><b>Kids</b></div>
+              </div>
+              <div class="col">
+                <div class="tile" style="height:108px;background:var(--art-4)"><b>Diwali</b></div>
+                <div class="tile" style="height:152px;background:var(--art-2)"><b>Girls</b></div>
+                <div class="tile" style="height:110px;background:var(--art-6)"><b>Retro</b></div>
               </div>
             </div>
+            <div class="tabbar"><span class="tab on">Discover</span><span class="tab">Festivals</span><span class="tab">Submit</span><span class="tab">Vault</span></div>
           </div>
-          <div class="gen-mock-btn">▶  Watch 2 Ads & Generate</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <hr class="rule">
+
+  <!-- GENERATE -->
+  <section id="generate">
+    <div class="wrap">
+      <div class="panel">
+        <div class="split">
+          <div>
+            <span class="pill">✦ Generate</span>
+            <h2 class="h2" style="margin-top:20px">Put yourself<br>in <span class="gold">any scene.</span></h2>
+            <p class="lead">Pick a prompt, choose a selfie and let AI recreate the image with you in it. It keeps your face and look from your photo. Watch one short ad and your image is ready in seconds.</p>
+            <div class="steps">
+              <div class="step"><span class="step-n">1</span><p><strong>Find a prompt you love</strong> in Discover, Stories or Festivals</p></div>
+              <div class="step"><span class="step-n">2</span><p><strong>Tap "Generate with my photo"</strong> and choose a picture of yourself</p></div>
+              <div class="step"><span class="step-n">3</span><p><strong>Watch 1 short ad</strong> and your AI image appears</p></div>
+              <div class="step"><span class="step-n">4</span><p><strong>Save it to your gallery</strong> or share it with friends</p></div>
+            </div>
+          </div>
+          <div class="gen" aria-hidden="true">
+            <div class="gen-head"><span style="color:var(--sub)">←</span><span class="t">Generate</span><div class="quota"><b>3</b><small>left today</small></div></div>
+            <div class="gen-body">
+              <div class="lbl">Prompt</div>
+              <div class="prompt-box">Royal Diwali portrait, glowing diyas, marigold garlands, warm cinematic light, ultra-detailed…</div>
+              <div class="swap">
+                <div class="ph you"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg><em>Your photo</em></div>
+                <span class="arrow">→</span>
+                <div class="ph out"><em>Result</em></div>
+              </div>
+              <div class="gen-btn">▶ Watch 1 ad &amp; generate</div>
+              <div class="gen-row"><div>⤓ Save</div><div>↗ Share</div></div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FESTIVALS FEATURE -->
-  <section class="festivals-section">
-    <div class="festivals-inner">
-      <div class="festivals-grid">
-        <div class="fest-card">
-          <div class="fest-preview">
-            <div class="fest-img"></div>
-            <div class="fest-img"></div>
-            <div class="fest-img"></div>
-            <div class="fest-img"></div>
+  <!-- STORIES -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="panel plain">
+        <div class="split flip">
+          <div>
+            <div class="eyebrow">Stories</div>
+            <h2 class="h2">Fresh drops,<br>every <span class="gold">day.</span></h2>
+            <p class="lead">Every newly approved image shows up as a story at the top of Discover for 24 hours. Tap through them full screen, and the circles turn grey once you've watched them, so you always know what's new.</p>
+            <div class="story-strip" aria-hidden="true">
+              <div class="story"><span class="ring"><i style="background:var(--art-4)"></i></span><small>20m</small></div>
+              <div class="story"><span class="ring"><i style="background:var(--art-1)"></i></span><small>2h</small></div>
+              <div class="story"><span class="ring"><i style="background:var(--art-3)"></i></span><small>6h</small></div>
+              <div class="story"><span class="ring seen"><i style="background:var(--art-2)"></i></span><small>11h</small></div>
+              <div class="story"><span class="ring seen"><i style="background:var(--art-5)"></i></span><small>19h</small></div>
+            </div>
           </div>
-          <div class="fest-info">
-            <div class="fest-name">Coachella Vibes</div>
-            <div class="fest-count">48 prompts</div>
-          </div>
-        </div>
-        <div class="fest-card">
-          <div class="fest-preview">
-            <div class="fest-img" style="background:linear-gradient(145deg,#1A0A1A,#0D060D)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#1A1A0A,#0D0D06)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#0A1A1A,#060D0D)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#1A0A0A,#0D0606)"></div>
-          </div>
-          <div class="fest-info">
-            <div class="fest-name">Burning Man</div>
-            <div class="fest-count">36 prompts</div>
-          </div>
-        </div>
-        <div class="fest-card">
-          <div class="fest-preview">
-            <div class="fest-img" style="background:linear-gradient(145deg,#0A0A1A,#06060D)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#1A0A0E,#0D0608)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#0E1A0A,#080D06)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#1A1A0A,#0D0D06)"></div>
-          </div>
-          <div class="fest-info">
-            <div class="fest-name">Tomorrowland</div>
-            <div class="fest-count">52 prompts</div>
-          </div>
-        </div>
-        <div class="fest-card">
-          <div class="fest-preview">
-            <div class="fest-img" style="background:linear-gradient(145deg,#1A0A0A,#0D0606)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#0A1A0A,#060D06)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#1A1A1A,#0D0D0D)"></div>
-            <div class="fest-img" style="background:linear-gradient(145deg,#0A0A0A,#060606)"></div>
-          </div>
-          <div class="fest-info">
-            <div class="fest-name">Glastonbury</div>
-            <div class="fest-count">41 prompts</div>
-          </div>
-        </div>
-      </div>
-      <div>
-        <div class="new-pill">Festival Collections</div>
-        <h2 class="generate-title">Themed drops for<br>every <span class="gold">moment.</span></h2>
-        <p class="generate-desc">Browse curated collections of prompts around the world's biggest festivals and events. Each collection tells a visual story — scroll the feed, save your favourites.</p>
-        <div class="generate-steps">
-          <div class="step">
-            <div class="step-num">🎪</div>
-            <div class="step-text"><strong>Themed collections</strong> curated around events and aesthetics</div>
-          </div>
-          <div class="step">
-            <div class="step-num">🖼</div>
-            <div class="step-text"><strong>2×2 preview grid</strong> so you see the vibe before you dive in</div>
-          </div>
-          <div class="step">
-            <div class="step-num">📸</div>
-            <div class="step-text"><strong>Tap any image</strong> to generate yourself into that scene</div>
+          <div>
+            <div class="eyebrow">Create &amp; share</div>
+            <h2 class="h2">Make it. <span class="gold">Submit it.</span></h2>
+            <p class="lead">Write your own prompt on the Submit screen, generate from your photo, and send the result to the gallery. Only the AI image and the prompt are submitted. Your original photo is never kept, and every entry is checked by a moderator before it goes live.</p>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- FESTIVALS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="panel plain">
+        <div class="split">
+          <div class="fest-grid" aria-hidden="true">
+            <div class="fest"><div class="pv"><i style="background:var(--art-4)"></i><i style="background:var(--art-6)"></i><i style="background:var(--art-1)"></i><i style="background:var(--art-2)"></i></div><div class="info"><span>🪔</span><div><div class="name">Diwali</div><div class="meta">Festival of lights</div></div><span class="top">TOP</span></div></div>
+            <div class="fest"><div class="pv"><i style="background:var(--art-2)"></i><i style="background:var(--art-5)"></i><i style="background:var(--art-4)"></i><i style="background:var(--art-3)"></i></div><div class="info"><span>🌙</span><div><div class="name">Navaratri</div><div class="meta">Garba nights</div></div></div></div>
+            <div class="fest"><div class="pv"><i style="background:var(--art-6)"></i><i style="background:var(--art-4)"></i><i style="background:var(--art-3)"></i><i style="background:var(--art-1)"></i></div><div class="info"><span>🎉</span><div><div class="name">Ganesh Chaturthi</div><div class="meta">Celebrations</div></div></div></div>
+            <div class="fest"><div class="pv"><i style="background:var(--art-5)"></i><i style="background:var(--art-2)"></i><i style="background:var(--art-6)"></i><i style="background:var(--art-3)"></i></div><div class="info"><span>⭐</span><div><div class="name">Retro 1980s</div><div class="meta">Vintage looks</div></div></div></div>
+          </div>
+          <div>
+            <div class="eyebrow">Festival collections</div>
+            <h2 class="h2">Ready for <span class="gold">every occasion.</span></h2>
+            <p class="lead">Themed collections for Diwali, Navaratri, Ganesh Chaturthi, Rakhi and more, plus styles like Retro 1980s. The newest collections show first, so you always have the right look for the next celebration and a fresh profile picture.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="rule">
 
   <!-- FEATURES -->
-  <section class="features-section" id="features">
-    <div class="section-eyebrow">Everything included</div>
-    <h2 class="section-title">Built for prompt hunters</h2>
-    <p class="section-sub">Everything you need to discover, save, use, and create with the best AI prompts.</p>
-    <div class="features">
-      <div class="feature">
-        <div class="feature-icon">◈</div>
-        <div class="feature-title">Curated Gallery</div>
-        <div class="feature-desc">A moderated archive of high-quality AI-generated images with verified prompts behind every one.</div>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">✦</div>
-        <div class="feature-title">AI Generation</div>
-        <div class="feature-desc">Upload your photo and generate yourself into any prompt scene using FLUX.2 Klein, free with ads.</div>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">🎪</div>
-        <div class="feature-title">Festival Collections</div>
-        <div class="feature-desc">Curated themed drops around the world's biggest festivals, updated regularly.</div>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">⎘</div>
-        <div class="feature-title">One-Tap Copy</div>
-        <div class="feature-desc">Tap any prompt to copy it instantly. Ready to paste into any AI tool you use.</div>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">★</div>
-        <div class="feature-title">Personal Vault</div>
-        <div class="feature-desc">Save favourite prompts locally. Your collection, offline, always available.</div>
-      </div>
-      <div class="feature">
-        <div class="feature-icon">⊕</div>
-        <div class="feature-title">Submit Your Own</div>
-        <div class="feature-desc">Submit your generations for community review and get featured in the gallery.</div>
+  <section id="features">
+    <div class="wrap">
+      <div class="eyebrow">Everything included</div>
+      <h2 class="h2">Built for prompt hunters</h2>
+      <p class="lead">Everything you need to discover, save and create with the best AI prompts.</p>
+      <div class="features">
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></div><h3>Curated gallery</h3><p>Every image is reviewed by a moderator, so the feed stays high quality and every prompt really works.</p></div>
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></div><h3>Generate with your photo</h3><p>Recreate any prompt with your own face. One short ad per image, with a free daily allowance.</p></div>
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9" stroke-dasharray="4 2.5"/><circle cx="12" cy="12" r="5"/></svg></div><h3>Stories</h3><p>New images appear as 24-hour stories. Watched ones turn grey, so you never miss a drop.</p></div>
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></div><h3>One-tap copy</h3><p>Copy any prompt instantly and paste it into Midjourney, Gemini, ChatGPT or any AI tool you use.</p></div>
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h12v18l-6-4-6 4z"/></svg></div><h3>Personal Vault</h3><p>Save your favourite prompts. Your collection stays on your phone and opens even offline.</p></div>
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 6h16M7 12h10M10 18h4"/></svg></div><h3>Sort &amp; filter</h3><p>Sort by Latest, Popular or Trending this month, and filter by Kids, Boys, Girls or Couple to find the right look fast.</p></div>
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></div><h3>Save your creations</h3><p>Download the images you generate straight to your phone's gallery in high quality.</p></div>
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></div><h3>Light &amp; dark</h3><p>A calm dark theme for night scrolling, and a light theme for daytime. Switch with one tap.</p></div>
+        <div class="feature"><div class="f-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8"/><path d="M10 20a2 2 0 0 0 4 0"/></svg></div><h3>New prompt alerts</h3><p>Get a gentle heads-up when a batch of new prompts lands. Never at night, and easy to turn off.</p></div>
       </div>
     </div>
   </section>
 
-  <hr class="divider-full">
+  <hr class="rule">
+
+  <!-- PRIVACY -->
+  <section>
+    <div class="wrap">
+      <div class="eyebrow">Privacy first</div>
+      <h2 class="h2">Your photo stays <span class="gold">yours.</span></h2>
+      <p class="lead">We built PromptVault to need as little of your data as possible.</p>
+      <div class="promise">
+        <div><h4>No account</h4><p>No sign-up, no email, no phone number. Just open the app and go.</p></div>
+        <div><h4>Photo deleted</h4><p>The selfie you generate with is deleted from our servers right after your image is made.</p></div>
+        <div><h4>Private results</h4><p>Your generated images are only visible to you, unless you choose to submit one.</p></div>
+        <div><h4>Saved on device</h4><p>Your Vault and preferences live on your phone, not on our servers.</p></div>
+      </div>
+      <p style="margin-top:28px"><a href="privacy.html" style="color:var(--accent-light);font-weight:600;text-decoration:none">Read the full privacy policy →</a></p>
+    </div>
+  </section>
+
+  <hr class="rule">
+
+  <!-- FAQ -->
+  <section id="faq">
+    <div class="wrap">
+      <div style="text-align:center">
+        <div class="eyebrow">FAQ</div>
+        <h2 class="h2">Questions, answered</h2>
+      </div>
+      <div class="faq">
+        <details><summary>Is PromptVault free?</summary><p>Yes. Browsing, copying prompts and saving to your Vault are completely free. AI generation is free too: you get a daily allowance and watch one short ad per image.</p></details>
+        <details><summary>Do I need to create an account?</summary><p>No. The app works without sign-up. We never ask for your name, email or phone number.</p></details>
+        <details><summary>What happens to the photo I upload?</summary><p>It's used only to create your image and is deleted from our servers as soon as generation is done. It's never shown in the gallery or posted anywhere.</p></details>
+        <details><summary>How many images can I generate?</summary><p>There's a daily limit so everyone gets a fair share. It resets every day at 05:30 IST (00:00 UTC). The app shows how many you have left.</p></details>
+        <details><summary>Can I get my image into the gallery?</summary><p>Yes. Use the Submit tab to upload or generate an image with its prompt. A moderator reviews every submission, and approved ones appear in Discover and in Stories.</p></details>
+        <details><summary>Can I use the prompts in other AI apps?</summary><p>Of course. Tap a prompt to copy it, then paste it into Gemini, ChatGPT, Midjourney or any image generator you like.</p></details>
+        <details><summary>Is it on iPhone?</summary><p>PromptVault is available on Android right now. iOS may come later.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta" style="padding-top:0">
+    <div class="wrap">
+      <div class="panel">
+        <h2 class="h2">Find your next <span class="gold">favourite prompt.</span></h2>
+        <p class="lead">New AI images every day. Copy them, or put yourself in them.</p>
+        <a href="https://play.google.com/store/apps/details?id=io.promptvault.app" class="btn-primary" target="_blank" rel="noopener">▶&nbsp; Get it on Google Play</a>
+      </div>
+    </div>
+  </section>
 
   <footer>
-    <div style="font-family:'Libre Caslon Text',serif;font-size:18px;font-weight:700;color:var(--text);margin-bottom:4px">PromptVault</div>
-    <div class="footer-links">
-      <a href="https://play.google.com/store/apps/details?id=io.promptvault.app" target="_blank">Google Play</a>
-      <a href="privacy.html">Privacy Policy</a>
-      <a href="mailto:bodar.tirth@gmail.com">Contact</a>
-      <a href="../index.html">Indi Techs</a>
+    <div class="wrap">
+      <div style="font-family:var(--serif);font-size:18px;font-weight:700;color:var(--text)">◈ PromptVault</div>
+      <div class="f-links">
+        <a href="https://play.google.com/store/apps/details?id=io.promptvault.app" target="_blank" rel="noopener">Google Play</a>
+        <a href="https://www.facebook.com/1476470698875367" target="_blank" rel="noopener">Facebook</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="mailto:bodar.tirth@gmail.com?subject=PromptVault">Contact</a>
+        <a href="../index.html">Indi Techs</a>
+      </div>
+      <div>© 2026 PromptVault · Indi Techs</div>
     </div>
-    <div>© 2025 PromptVault · Indi Techs</div>
   </footer>
 
 </body>

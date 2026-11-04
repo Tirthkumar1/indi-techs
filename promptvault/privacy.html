@@ -4,115 +4,221 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Privacy Policy — PromptVault</title>
+  <meta name="description" content="How PromptVault handles your photos, generated images, notifications and ads." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>◈</text></svg>" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:wght@400;700&family=Hanken+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #0D0D0F; color: #e5e1e4; line-height: 1.75; }
-    .back { position: fixed; top: 20px; left: 24px; z-index: 100; display: flex; align-items: center; gap: 8px; color: #9f8e7a; text-decoration: none; font-size: 0.85rem; background: rgba(13,13,15,0.85); backdrop-filter: blur(8px); padding: 8px 14px; border-radius: 8px; border: 1px solid #2a2a2c; transition: color 0.2s; }
-    .back:hover { color: #ffc880; }
-    .container { max-width: 720px; margin: 0 auto; padding: 100px 24px 80px; }
-    .eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 3px; text-transform: uppercase; color: #f5a623; margin-bottom: 12px; font-family: 'Courier New', monospace; }
-    h1 { font-size: 2.4rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 8px; }
-    .updated { font-size: 0.82rem; color: #524534; font-family: 'Courier New', monospace; margin-bottom: 48px; }
-    h2 { font-size: 1.1rem; font-weight: 700; color: #ffc880; margin: 40px 0 10px; }
-    p { color: #9f8e7a; font-size: 0.93rem; margin-bottom: 14px; }
-    ul { color: #9f8e7a; font-size: 0.93rem; padding-left: 20px; margin-bottom: 14px; }
-    ul li { margin-bottom: 6px; }
-    a { color: #f5a623; }
-    .divider { border: none; border-top: 1px solid #1b1b1d; margin: 40px 0; }
-    footer { text-align: center; padding: 32px 24px; color: #524534; font-size: 0.82rem; border-top: 1px solid #1b1b1d; }
-    footer a { color: #f5a623; text-decoration: none; }
+    :root {
+      --bg: #0A0907; --card: #121008; --border: #1E1A12; --border-2: #2A2318;
+      --text: #F0EAE0; --sub: #A89880; --muted: #6A5D4B;
+      --accent: #D97706; --accent-light: #F5A623; --accent-dim: #1E1408;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Hanken Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; }
+    a { color: var(--accent-light); }
+
+    nav { position: sticky; top: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 20px; height: 58px; background: rgba(10,9,7,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .back { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-family: 'Libre Caslon Text', serif; font-weight: 700; font-size: 16px; }
+    .mark { width: 30px; height: 30px; background: var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 15px; }
+    .nav-cta { background: var(--accent); color: #fff; text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 16px; border-radius: 10px; }
+
+    .container { max-width: 760px; margin: 0 auto; padding: 64px 20px 80px; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent-light); margin-bottom: 12px; }
+    h1 { font-family: 'Libre Caslon Text', serif; font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 700; letter-spacing: -1px; line-height: 1.1; margin-bottom: 10px; }
+    .updated { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--muted); margin-bottom: 32px; }
+    .intro { color: var(--sub); font-size: 1rem; margin-bottom: 28px; }
+
+    .summary { background: linear-gradient(135deg, var(--card), #0F0B05); border: 1px solid rgba(217,119,6,0.25); border-radius: 18px; padding: 22px 22px 8px; margin-bottom: 36px; }
+    .summary h3 { font-size: 13px; font-family: 'JetBrains Mono', monospace; letter-spacing: 2px; text-transform: uppercase; color: var(--accent-light); margin-bottom: 14px; font-weight: 500; }
+    .summary ul { list-style: none; padding: 0; }
+    .summary li { position: relative; padding-left: 26px; margin-bottom: 12px; color: var(--text); font-size: 0.93rem; line-height: 1.55; }
+    .summary li::before { content: '✓'; position: absolute; left: 0; top: 0; color: var(--accent-light); font-weight: 700; }
+
+    .toc { border: 1px solid var(--border); border-radius: 14px; padding: 16px 20px; margin-bottom: 40px; }
+    .toc-title { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+    .toc ol { columns: 2; column-gap: 24px; padding-left: 18px; color: var(--muted); font-size: 0.86rem; }
+    .toc a { color: var(--sub); text-decoration: none; }
+    .toc a:hover { color: var(--accent-light); }
+
+    h2 { font-family: 'Libre Caslon Text', serif; font-size: 1.35rem; font-weight: 700; color: var(--text); margin: 44px 0 12px; scroll-margin-top: 76px; }
+    h2 .n { color: var(--accent-light); margin-right: 6px; }
+    p { color: var(--sub); font-size: 0.95rem; margin-bottom: 14px; }
+    ul { color: var(--sub); font-size: 0.95rem; padding-left: 20px; margin-bottom: 14px; }
+    li { margin-bottom: 8px; }
+    strong { color: var(--text); font-weight: 600; }
+
+    .table-wrap { overflow-x: auto; margin-bottom: 14px; border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; min-width: 520px; }
+    th, td { text-align: left; padding: 11px 14px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { font-family: 'JetBrains Mono', monospace; font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--muted); font-weight: 500; background: var(--card); }
+    td { color: var(--sub); }
+    td:first-child { color: var(--text); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+
+    .contact { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; }
+
+    footer { text-align: center; padding: 32px 20px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); }
+    footer a { text-decoration: none; margin: 0 8px; }
+
+    @media (max-width: 560px) { .toc ol { columns: 1; } .nav-cta { display: none; } }
   </style>
 </head>
 <body>
-  <a class="back" href="index.html">← PromptVault</a>
+  <nav>
+    <a class="back" href="index.html"><span class="mark">◈</span> PromptVault</a>
+    <a class="nav-cta" href="https://play.google.com/store/apps/details?id=io.promptvault.app" target="_blank" rel="noopener">Get the app</a>
+  </nav>
 
-  <div class="container">
+  <main class="container">
     <div class="eyebrow">Legal</div>
     <h1>Privacy Policy</h1>
-    <div class="updated">Last updated: October 5, 2025</div>
+    <div class="updated">Last updated: November 4, 2026</div>
 
-    <p>This Privacy Policy describes how PromptVault ("we", "our", or "us"), developed by Indi Techs, handles your information when you use our mobile application.</p>
+    <p class="intro">This policy explains how PromptVault ("we", "our", "us"), an Android app made by Indi Techs, handles information when you use the app. We built PromptVault to work without an account, and we collect as little as we can.</p>
 
-    <h2>1. Information We Collect</h2>
-    <p>PromptVault collects minimal information to operate the service:</p>
+    <div class="summary">
+      <h3>The short version</h3>
+      <ul>
+        <li>No sign-up. We never ask for your name, email or phone number.</li>
+        <li>The photo you use for AI generation is deleted from our servers as soon as your image is made. It is never shown in the gallery.</li>
+        <li>Your generated images are private to you. They become public only if you submit one to the gallery.</li>
+        <li>Your saved prompts (Vault), theme and other preferences stay on your phone.</li>
+        <li>We don't sell your data.</li>
+      </ul>
+    </div>
+
+    <div class="toc">
+      <div class="toc-title">Contents</div>
+      <ol>
+        <li><a href="#collect">What we collect</a></li>
+        <li><a href="#use">How we use it</a></li>
+        <li><a href="#generate">AI image generation</a></li>
+        <li><a href="#submit">Submissions &amp; the gallery</a></li>
+        <li><a href="#social">Sharing on social media</a></li>
+        <li><a href="#notifications">Notifications</a></li>
+        <li><a href="#ads">Advertising</a></li>
+        <li><a href="#permissions">Device permissions</a></li>
+        <li><a href="#third">Third-party services</a></li>
+        <li><a href="#retention">How long we keep data</a></li>
+        <li><a href="#rights">Your choices &amp; rights</a></li>
+        <li><a href="#children">Children</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#changes">Changes</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ol>
+    </div>
+
+    <h2 id="collect"><span class="n">1.</span>What we collect</h2>
     <ul>
-      <li><strong>Images you submit:</strong> When you submit a prompt entry, the image(s) you select are uploaded to our secure storage to be displayed in the gallery after moderation.</li>
-      <li><strong>Reference photos for AI generation:</strong> When you use the Generate feature, the photo you select is temporarily uploaded to our secure storage solely to process your AI image. It is automatically deleted from our servers immediately after generation completes.</li>
-      <li><strong>AI-generated images:</strong> Images produced by the Generate feature are stored in our secure storage and accessible only to you via a time-limited private link.</li>
-      <li><strong>Prompt text and metadata:</strong> The prompt, AI model name, and tags you submit are stored in our database.</li>
-      <li><strong>Anonymous usage identifier:</strong> To manage fair-use quotas for the Generate feature, we assign each device an anonymous identifier (no name, email, or account required). This identifier is used solely to track your daily generation count and is not linked to any personal information.</li>
-      <li><strong>Saved preferences:</strong> Your grid view preference and saved prompts are stored locally on your device only and never transmitted to our servers.</li>
+      <li><strong>Anonymous app ID.</strong> The first time you open the app, it creates an anonymous ID for your device. There is no name, email or password attached to it. We use it to count your daily AI generations and to keep your generated images private to you.</li>
+      <li><strong>Reference photos.</strong> When you use Generate, the photo you pick is uploaded so the AI can use it. It is deleted right after generation (see Section 3).</li>
+      <li><strong>Generated images.</strong> Images the AI creates for you are stored privately under your anonymous ID.</li>
+      <li><strong>Submissions.</strong> When you submit to the gallery, we store the image, the prompt text, the AI model name and the category you chose.</li>
+      <li><strong>Usage records for generation.</strong> For each generation we record the time, the prompt used, whether it worked and how long it took. This helps us enforce fair daily limits and fix problems.</li>
+      <li><strong>Push notification token.</strong> If you allow notifications, the app registers a push token, a random code that lets us send alerts to your device. It is linked to your anonymous ID.</li>
+      <li><strong>Advertising data.</strong> Our ad provider, Google AdMob, may collect device identifiers such as the advertising ID, plus basic device and usage information (see Section 7).</li>
+      <li><strong>On-device only.</strong> Your Vault (saved prompts), light or dark theme, grid layout, which stories you have watched and onboarding progress are stored only on your phone. They are never sent to us.</li>
     </ul>
-    <p>We do <strong>not</strong> collect your name, email address, phone number, or any account information. The app does not require you to create an account.</p>
+    <p>We do <strong>not</strong> collect your name, email address, phone number, contacts, location or the other photos in your gallery.</p>
 
-    <hr class="divider" />
-
-    <h2>2. How We Use Your Information</h2>
+    <h2 id="use"><span class="n">2.</span>How we use it</h2>
     <ul>
-      <li>Submitted images and prompts are reviewed by a moderator before being published in the gallery.</li>
-      <li>Approved submissions are displayed publicly within the app to all users.</li>
-      <li>Reference photos you provide for the Generate feature are used exclusively to produce your requested AI image and are deleted immediately afterwards.</li>
-      <li>Your anonymous identifier is used only to enforce daily generation limits and prevent abuse of the free quota.</li>
-      <li>We do not use your data for advertising profiling or sell it to third parties.</li>
+      <li>To create the AI images you ask for and deliver them to you.</li>
+      <li>To review submissions and publish approved ones in the gallery, in Festival collections and in Stories.</li>
+      <li>To apply daily generation limits and prevent abuse.</li>
+      <li>To send occasional "new prompts" notifications, if you allow them.</li>
+      <li>To show ads, which keep the app free.</li>
+      <li>To keep the app running, detect outages and fix bugs.</li>
     </ul>
+    <p>We do not use your photos to train AI models, and we do not sell or rent your information to anyone.</p>
 
-    <hr class="divider" />
-
-    <h2>3. AI Image Generation</h2>
-    <p>PromptVault offers an AI image generation feature ("Generate") that combines a prompt from our gallery with a reference photo you provide to create a new image. When you use this feature:</p>
+    <h2 id="generate"><span class="n">3.</span>AI image generation</h2>
+    <p>Generate combines a prompt (from the gallery, or written by you on the Submit screen) with a photo you choose to create a new image. Here is what happens to your data:</p>
     <ul>
-      <li>Your reference photo is sent to Cloudflare Workers AI for processing. It is not stored by Cloudflare beyond the duration of the API request.</li>
-      <li>The resulting generated image is stored privately in our secure storage and is accessible only to you.</li>
-      <li>Your reference photo is deleted from our servers immediately after generation, whether it succeeds or fails.</li>
-      <li>A short rewarded advertisement must be watched before each generation. Ad interactions are handled by Google AdMob (see Section 5).</li>
-      <li>Free-tier users receive a limited number of generations per day, tracked via your anonymous identifier.</li>
+      <li>Your photo is uploaded to a private storage folder that only our server can read. The server sends it, together with the prompt, to <strong>Cloudflare Workers AI</strong>, which creates the image.</li>
+      <li><strong>Our server deletes your photo as soon as it has been sent for processing</strong>, whether generation succeeds or fails. Your original photo is never published, submitted or kept.</li>
+      <li>The generated image is saved privately under your anonymous ID. The app receives a private link to it that expires after one hour.</li>
+      <li>You can save your own generated image to your phone as a JPEG. You cannot download other people's images.</li>
+      <li>Each generation may require watching one short rewarded ad. Daily limits apply, and they reset every day at 00:00 UTC.</li>
     </ul>
+    <p>Only upload photos of yourself, or of people who have agreed to it. Do not upload photos of anyone without their permission.</p>
 
-    <hr class="divider" />
-
-    <h2>4. Third-Party Services</h2>
-    <p>PromptVault uses the following third-party services:</p>
+    <h2 id="submit"><span class="n">4.</span>Submissions &amp; the gallery</h2>
     <ul>
-      <li><strong>Supabase</strong> — for database storage, authentication, and image hosting. Data is stored on Supabase servers. See <a href="https://supabase.com/privacy" target="_blank">Supabase's Privacy Policy</a>.</li>
-      <li><strong>Cloudflare Workers AI</strong> — for AI image generation. Your reference photo and prompt are transmitted to Cloudflare's API to produce the generated image. See <a href="https://www.cloudflare.com/privacypolicy/" target="_blank">Cloudflare's Privacy Policy</a>.</li>
-      <li><strong>Google AdMob</strong> — for serving advertisements within the app. AdMob may collect device identifiers and usage data to serve relevant ads. See <a href="https://policies.google.com/privacy" target="_blank">Google's Privacy Policy</a>.</li>
+      <li>Every submission is checked by a moderator before it appears. Many submissions are not approved.</li>
+      <li>If you submit an AI image you generated in the app, <strong>only the generated image and the prompt are submitted</strong>. Your original photo is not.</li>
+      <li>Approved images are public. Everyone using the app can see them in Discover, in Festival collections and, for 24 hours after approval, in Stories. Other users can copy the prompt and share the image.</li>
+      <li>We optimise images (WebP format) and store them on Cloudflare R2 so the app loads quickly.</li>
+      <li>Submissions are not linked to your name, because we never have it.</li>
     </ul>
 
-    <hr class="divider" />
+    <h2 id="social"><span class="n">5.</span>Sharing on social media</h2>
+    <p>To help people discover the app, a moderator may choose to post <strong>approved gallery images</strong> and their prompts to the official PromptVault Facebook Page. Only images already public in the app's gallery can be posted. Images in the <strong>Kids</strong> category are never posted. Private generations and reference photos are never posted. If you want a post removed, contact us (Section 15) and we will take it down.</p>
 
-    <h2>5. Advertising</h2>
-    <p>PromptVault displays ads powered by Google AdMob, including rewarded ads that unlock the AI image generation feature. These ads may be personalised based on your interests. You can opt out of personalised advertising through your device's advertising settings (Settings → Google → Ads → Opt out of Ads Personalisation on Android).</p>
+    <h2 id="notifications"><span class="n">6.</span>Notifications</h2>
+    <p>If you allow notifications, we may occasionally tell you when new prompts are added. We send at most one every few hours, and none at night (India time). Notifications are delivered through Expo's push service and Google Firebase Cloud Messaging. You can turn them off at any time in <strong>Settings → Apps → PromptVault → Notifications</strong>. If a token stops working, we delete it from our records.</p>
 
-    <hr class="divider" />
+    <h2 id="ads"><span class="n">7.</span>Advertising</h2>
+    <p>PromptVault is free and supported by ads from <strong>Google AdMob</strong>: banner ads, ads between Stories, and optional rewarded ads before generating. AdMob may use your device's advertising ID and similar information to show and measure ads, and these may be personalised. To limit this on Android, go to <strong>Settings → Google → Ads</strong>, where you can delete your advertising ID or opt out of personalised ads.</p>
 
-    <h2>6. Data Retention</h2>
+    <h2 id="permissions"><span class="n">8.</span>Device permissions</h2>
     <ul>
-      <li><strong>Reference photos</strong> are deleted immediately after AI generation completes (within seconds). A background cleanup also removes any orphaned files within 24 hours.</li>
-      <li><strong>Generated images</strong> are accessible via a private link for up to 1 hour after creation. Long-term storage of your generations is not guaranteed.</li>
-      <li><strong>Submitted gallery content</strong> (images and prompts) is retained for as long as the app is active. You may request deletion by contacting us.</li>
-      <li><strong>Anonymous quota records</strong> reset daily and are not linked to any personally identifiable information.</li>
-      <li><strong>Locally stored data</strong> (saved prompts, preferences) can be cleared by uninstalling the app.</li>
+      <li><strong>Photos (picker):</strong> used only for the photo you choose to generate with or submit. The app does not scan or read the rest of your gallery.</li>
+      <li><strong>Save to gallery:</strong> used only to save your own generated images to your phone.</li>
+      <li><strong>Notifications:</strong> optional, used for "new prompts" alerts.</li>
+      <li><strong>Internet:</strong> needed to load the gallery, generate images and show ads.</li>
     </ul>
 
-    <hr class="divider" />
+    <h2 id="third"><span class="n">9.</span>Third-party services</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Service</th><th>What it does</th><th>Data involved</th></tr></thead>
+        <tbody>
+          <tr><td>Supabase</td><td>Database, anonymous sign-in, private storage, server functions</td><td>Anonymous ID, submissions, generated images, usage records, push tokens</td></tr>
+          <tr><td>Cloudflare Workers AI</td><td>Creates AI images</td><td>Your reference photo and prompt, during processing only</td></tr>
+          <tr><td>Cloudflare R2</td><td>Hosts approved gallery images</td><td>Public gallery images</td></tr>
+          <tr><td>Google AdMob</td><td>Shows ads</td><td>Advertising ID, device and usage info</td></tr>
+          <tr><td>Expo &amp; Firebase Cloud Messaging</td><td>Delivers notifications</td><td>Push token</td></tr>
+          <tr><td>Expo Updates &amp; Google Play</td><td>Delivers app updates and update prompts</td><td>App version and basic device info</td></tr>
+          <tr><td>Facebook (Meta)</td><td>Our public Page</td><td>Approved gallery images and prompts (Section 5)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Privacy policies: <a href="https://supabase.com/privacy" target="_blank" rel="noopener">Supabase</a> · <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener">Cloudflare</a> · <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google</a> · <a href="https://expo.dev/privacy" target="_blank" rel="noopener">Expo</a> · <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener">Meta</a>. These providers may process data on servers in other countries.</p>
 
-    <h2>7. Children's Privacy</h2>
-    <p>PromptVault is not directed at children under the age of 13. We do not knowingly collect personal information from children. If you believe a child has submitted content, please contact us and we will remove it promptly.</p>
+    <h2 id="retention"><span class="n">10.</span>How long we keep data</h2>
+    <ul>
+      <li><strong>Reference photos:</strong> deleted as soon as they have been sent for generation, within seconds.</li>
+      <li><strong>Generated images:</strong> kept privately in your account. The link the app gets expires after one hour, so save any image you want to keep.</li>
+      <li><strong>Gallery submissions:</strong> kept while the app is running, unless you ask us to remove them. Rejected submissions may be deleted at any time.</li>
+      <li><strong>Daily limit counters:</strong> reset every day.</li>
+      <li><strong>Push tokens:</strong> kept until they stop working or you uninstall the app.</li>
+      <li><strong>On-device data:</strong> removed when you clear the app's data or uninstall it.</li>
+    </ul>
 
-    <hr class="divider" />
+    <h2 id="rights"><span class="n">11.</span>Your choices &amp; rights</h2>
+    <p>Depending on where you live, including in the EU/EEA, the UK and India, you may have the right to access, correct or delete your data, object to how it's used, or withdraw consent. Because we don't know who you are, the easiest way is to email us with enough detail to find the content, such as a screenshot of the image or the prompt text. We will reply within 30 days. You can also turn off notifications, reset your advertising ID, or uninstall the app at any time. If you're in the EU, you can also complain to your local data protection authority.</p>
 
-    <h2>8. Changes to This Policy</h2>
-    <p>We may update this Privacy Policy from time to time. Changes will be reflected on this page with an updated date. Continued use of the app after changes constitutes acceptance of the revised policy.</p>
+    <h2 id="children"><span class="n">12.</span>Children</h2>
+    <p>PromptVault is not directed at children under 13, and we do not knowingly collect information from them. The Kids category contains images shared by parents and adults. If you are a parent or guardian, only share images of a child you are responsible for. Kids images are never posted to social media. If you believe a child is using the app, or you want an image of a child removed, contact us and we will delete it promptly.</p>
 
-    <hr class="divider" />
+    <h2 id="security"><span class="n">13.</span>Security</h2>
+    <p>Data is sent over encrypted connections (HTTPS). Reference photos and generated images are kept in private storage that other users cannot access, and access rules are enforced on the server. No system is perfectly secure, but we work to protect your information.</p>
 
-    <h2>9. Contact Us</h2>
-    <p>If you have any questions about this Privacy Policy, please contact us at:</p>
-    <p><a href="mailto:bodar.tirth@gmail.com">bodar.tirth@gmail.com</a></p>
-  </div>
+    <h2 id="changes"><span class="n">14.</span>Changes</h2>
+    <p>We may update this policy as the app changes. We will change the date at the top of this page, and for important changes we will let you know in the app or on Google Play.</p>
+
+    <h2 id="contact"><span class="n">15.</span>Contact</h2>
+    <div class="contact">
+      <p style="margin-bottom:6px"><strong>Indi Techs</strong>: privacy questions, removal and deletion requests.</p>
+      <p style="margin-bottom:0"><a href="mailto:bodar.tirth@gmail.com?subject=PromptVault%20privacy">bodar.tirth@gmail.com</a></p>
+    </div>
+  </main>
 
   <footer>
-    <p>© 2025 PromptVault · Indi Techs &nbsp;·&nbsp; <a href="../index.html">Indi Techs Home</a></p>
+    <a href="index.html">PromptVault</a> · <a href="https://play.google.com/store/apps/details?id=io.promptvault.app" target="_blank" rel="noopener">Google Play</a> · <a href="../index.html">Indi Techs</a>
+    <p style="margin-top:10px;color:var(--muted);font-size:12px">© 2026 PromptVault · Indi Techs</p>
   </footer>
 </body>
 </html>
