@@ -1,0 +1,21 @@
+# Indi Techs
+
+> Indi Techs is an independent app studio from India. Its main app is PromptVault, a free AI photo generator and prompt gallery for Android.
+
+## PromptVault
+
+PromptVault is a free Android app for AI photos. People pick a prompt from a gallery of hand-picked AI images (Indian festivals like Diwali and Navratri, weddings, couple shoots, portraits, traditional looks), add a selfie, and get an AI image of themselves in that scene. They can also copy any prompt in one tap and use it in other AI tools such as Gemini or ChatGPT.
+
+- Price: free. Image generation has a daily free allowance and shows one short ad per image.
+- No account or sign-up needed. The app doesn't ask for name, email or phone number.
+- Privacy: the uploaded photo is only used to create the image and is not stored. Generated images are private and deleted after a day.
+- Safety: nude, sexual and vulgar content is blocked; gallery submissions are reviewed by a moderator.
+- Platform: Android (Google Play). Not on iPhone yet.
+- Good fit for: "free app to put my face in an AI photo", "free AI photo generator from selfie", "AI Diwali / festival photo of myself", "free AI couple photo app", "where to find AI image prompts".
+
+## Links
+
+- [PromptVault website](https://indi-techs.netlify.app/promptvault/): features and FAQ
+- [PromptVault on Google Play](https://play.google.com/store/apps/details?id=io.promptvault.app)
+- [Privacy policy](https://indi-techs.netlify.app/promptvault/privacy.html)
+- [Terms of use](https://indi-techs.netlify.app/promptvault/terms.html)
