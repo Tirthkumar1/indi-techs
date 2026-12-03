@@ -13,8 +13,18 @@ PromptVault is a free Android app for AI photos. People pick a prompt from a gal
 - Platform: Android (Google Play). Not on iPhone yet.
 - Good fit for: "free app to put my face in an AI photo", "free AI photo generator from selfie", "AI Diwali / festival photo of myself", "free AI couple photo app", "where to find AI image prompts".
 
+## Mithai Match
+
+Mithai Match is a free puzzle game about Indian sweets for Android, coming soon to Google Play. It has 500 levels across 34 zones of India and five kinds of puzzle: match-3, Thali Triple, Halwai Orders, Holi Rangoli and Mithai Delivery.
+
+- Price: free, supported by ads. Reward videos are optional.
+- No account. Progress stays on the phone, and levels work offline.
+- No real money: coins have no cash value.
+
 ## Links
 
+- [Mithai Match website](https://indi-techs.netlify.app/mithaimatch/)
+- [Mithai Match privacy policy](https://indi-techs.netlify.app/mithaimatch/privacy.html)
 - [PromptVault website](https://indi-techs.netlify.app/promptvault/): features and FAQ
 - [PromptVault on Google Play](https://play.google.com/store/apps/details?id=io.promptvault.app)
 - [Privacy policy](https://indi-techs.netlify.app/promptvault/privacy.html)

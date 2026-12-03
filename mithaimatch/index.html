@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mithai Match — Indian Sweets Puzzle Game for Android</title>
+  <meta name="description" content="Mithai Match is a free puzzle game about Indian sweets, coming soon to Android. 500 levels across 34 zones, from Jaipur to Kerala, with match-3 and four other kinds of puzzle." />
+  <link rel="canonical" href="https://indi-techs.netlify.app/mithaimatch/" />
+  <meta property="og:url" content="https://indi-techs.netlify.app/mithaimatch/" />
+  <meta property="og:title" content="Mithai Match — a sweet trip across India" />
+  <meta property="og:description" content="500 puzzle levels across 34 zones of India. Coming soon to Android." />
+  <meta property="og:image" content="https://indi-techs.netlify.app/mithaimatch/img/og.jpg" />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="theme-color" content="#7a1440" />
+  <link rel="icon" href="img/ladoo.webp" type="image/webp" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;500;700&family=Lilita+One&display=swap" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Mithai Match","description":"A free puzzle game about Indian sweets with 500 levels across 34 zones.","genre":"Puzzle","gamePlatform":"Android","operatingSystem":"Android","applicationCategory":"Game","url":"https://indi-techs.netlify.app/mithaimatch/","image":"https://indi-techs.netlify.app/mithaimatch/img/og.jpg","publisher":{"@type":"Organization","name":"Indi Techs","url":"https://indi-techs.netlify.app/"}}
+  </script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --maroon: #7a1440; --maroon-deep: #4d0a28; --pink: #e83e80; --sand: #f3c98d; --sand-deep: #dda765;
+      --cream: #fff6e8; --ink: #43122a; --soft: #7b4a5c; --gold: #f4b324;
+      --display: 'Lilita One', 'Arial Rounded MT Bold', system-ui, sans-serif;
+      --body: 'Baloo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--body); font-size: 18px; line-height: 1.5; color: var(--ink); background: var(--cream); overflow-x: hidden; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3 { font-family: var(--display); font-weight: 400; line-height: 1.05; text-wrap: balance; }
+    h2 { font-size: clamp(2rem, 5vw, 3rem); color: var(--maroon); margin-bottom: 14px; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+    .lead { max-width: 56ch; color: var(--soft); margin-bottom: 36px; }
+    a:focus-visible, .zones:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 8px; }
+
+    /* Hero: the game's own ground colour runs into the map art */
+    .hero { background: var(--sand); position: relative; overflow: hidden; }
+    .bar { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; position: relative; z-index: 2; }
+    .bar a { color: var(--maroon-deep); text-decoration: none; font-weight: 700; padding: 6px 0; }
+    .bar a:hover { text-decoration: underline; }
+    .hero-grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center; min-height: 620px; }
+    .hero-copy { padding: 40px 0 72px; position: relative; z-index: 2; }
+    h1 { font-size: clamp(3.6rem, 11vw, 7.2rem); color: #fff; line-height: 0.88; margin-bottom: 26px;
+         -webkit-text-stroke: 10px var(--maroon); paint-order: stroke fill; filter: drop-shadow(0 7px 0 var(--maroon-deep)); }
+    .hero-copy p { font-size: clamp(1.1rem, 2.2vw, 1.3rem); font-weight: 500; max-width: 34ch; margin-bottom: 28px; }
+    .soon { display: inline-block; background: var(--maroon); color: #fff; font-family: var(--display); font-size: 1.2rem;
+            padding: 14px 28px 16px; border-radius: 999px; box-shadow: 0 6px 0 var(--maroon-deep); }
+    .road { align-self: stretch; position: relative; min-height: 480px; margin-right: min(-20px, calc((1080px - 100vw) / 2)); }
+    .road img.map { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%;
+                    -webkit-mask-image: linear-gradient(90deg, transparent, #000 22%); mask-image: linear-gradient(90deg, transparent, #000 22%); }
+    .road .s { position: absolute; width: 23%; filter: drop-shadow(0 10px 8px rgba(77,10,40,0.35)); animation: bob 4s ease-in-out infinite; }
+    .s1 { left: 4%; top: 16%; } .s2 { right: 9%; top: 35%; animation-delay: -1.3s !important; } .s3 { left: 16%; top: 62%; animation-delay: -2.4s !important; }
+    @keyframes bob { 50% { transform: translateY(-10px) rotate(4deg); } }
+
+    section { padding: 84px 0; }
+
+    /* Play styles */
+    .styles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .style { grid-column: span 2; border-radius: 26px; padding: 26px 24px 28px; background: #fff; box-shadow: 0 5px 0 #f0d9bd; display: flex; flex-direction: column; }
+    .style.wide { grid-column: span 3; }
+    .style h3 { font-size: 1.5rem; color: var(--maroon); margin-bottom: 6px; }
+    .style p { color: var(--soft); font-size: 1rem; line-height: 1.45; }
+    .pic { height: 128px; margin-bottom: 18px; display: flex; align-items: center; gap: 4px; }
+    .pic img { height: 92px; width: auto; object-fit: contain; }
+    .tiles { display: flex; } .tiles span { position: relative; width: 92px; height: 92px; margin-right: -10px; background: url(img/tile.webp) center/contain no-repeat; }
+    .tiles span img { position: absolute; inset: 16%; width: 68%; height: 68%; }
+
+    /* Zones */
+    .india { background: var(--maroon); color: #ffe9d2; padding-bottom: 72px; }
+    .india h2 { color: #fff; } .india .lead { color: #f3bfcf; }
+    .zones { display: flex; gap: 18px; overflow-x: auto; padding: 4px max(20px, calc((100vw - 1080px) / 2)) 22px; scroll-snap-type: x proximity; }
+    .zones figure { flex: 0 0 min(340px, 78vw); scroll-snap-align: center; }
+    .zones img { border-radius: 22px; width: 100%; height: auto; }
+    .zones figcaption { font-family: var(--display); font-size: 1.15rem; margin-top: 12px; color: #fff; }
+
+    /* Boosters and facts */
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+    .boost { list-style: none; display: grid; gap: 20px; margin-top: 8px; }
+    .boost li { display: grid; grid-template-columns: 72px 1fr; gap: 18px; align-items: center; }
+    .boost img { width: 72px; height: 72px; object-fit: contain; }
+    .boost b, dt { font-family: var(--display); font-weight: 400; font-size: 1.2rem; color: var(--maroon); display: block; }
+    .boost span, dd { color: var(--soft); }
+    dl { display: grid; gap: 20px; margin-top: 8px; }
+
+    footer { background: var(--maroon-deep); color: #f3bfcf; padding: 34px 0; font-size: 1rem; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
+    footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+    footer a { color: #fff; text-underline-offset: 3px; }
+
+    @media (max-width: 860px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 0; }
+      .hero-copy { padding: 44px 0 20px; }
+      .road { margin: 0 -20px; min-height: 420px; }
+      .road img.map { -webkit-mask-image: linear-gradient(180deg, transparent, #000 18%); mask-image: linear-gradient(180deg, transparent, #000 18%); }
+      .style, .style.wide { grid-column: span 6; }
+      .two { grid-template-columns: 1fr; }
+      section { padding: 60px 0; }
+      h1 { -webkit-text-stroke-width: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { .road .s { animation: none; } html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="bar"><a href="../index.html">← Indi Techs</a><a href="privacy.html">Privacy</a></div>
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <h1>Mithai<br>Match</h1>
+          <p>A puzzle game about Indian sweets. Start in a halwai's lane and match your way across the country.</p>
+          <span class="soon">Coming soon to Android</span>
+        </div>
+        <div class="road">
+          <img class="map" src="img/map.webp" alt="The Halwai Lane map: a winding road of levels between soft, rounded houses and sweet stalls" width="1080" height="1860" />
+          <img class="s s1" src="img/ladoo.webp" alt="" /><img class="s s2" src="img/jalebi.webp" alt="" /><img class="s s3" src="img/peda.webp" alt="" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="wrap">
+        <h2>Five puzzles in one box</h2>
+        <p class="lead">Each zone has its own kind of puzzle, so the game keeps changing as you travel. A short guide explains every new one.</p>
+        <div class="styles">
+          <article class="style wide">
+            <div class="pic"><img src="img/barfi.webp" alt="" /><img src="img/jamun.webp" alt="" /><img src="img/rasgulla.webp" alt="" /><img src="img/ladoo.webp" alt="" /></div>
+            <h3>Match-3</h3>
+            <p>Line up three sweets. Four make a striped sweet, an L or T makes a phuljhadi, and five make a diya.</p>
+          </article>
+          <article class="style wide">
+            <div class="pic"><div class="tiles"><span><img src="img/kaju.webp" alt="" /></span><span><img src="img/imarti.webp" alt="" /></span><span><img src="img/modak.webp" alt="" /></span></div></div>
+            <h3>Thali Triple</h3>
+            <p>Pick sweets off a stacked pile. Three of a kind clear from the thali, so don't let it fill up.</p>
+          </article>
+          <article class="style">
+            <div class="pic"><img src="img/customer.webp" alt="" /></div>
+            <h3>Halwai Orders</h3>
+            <p>Customers are waiting. Find the sweets they ordered before the clock runs out.</p>
+          </article>
+          <article class="style">
+            <div class="pic"><img src="img/pichkari.webp" alt="" /></div>
+            <h3>Holi Rangoli</h3>
+            <p>Send pichkaris in the right order to paint a rangoli from the bottom up.</p>
+          </article>
+          <article class="style">
+            <div class="pic"><img src="img/tempo.webp" alt="" /><img src="img/box.webp" alt="" style="height:70px" /></div>
+            <h3>Mithai Delivery</h3>
+            <p>Drive tempos out of a jammed lot and load each one with boxes of its colour.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="india">
+      <div class="wrap">
+        <h2>34 zones, 500 levels</h2>
+        <p class="lead">Every zone has its own landmark, streets and weather, with kites in Jaipur, fireworks at Diwali and snow in Manali.</p>
+      </div>
+      <div class="zones" tabindex="0" role="region" aria-label="Some of the zones in the game">
+        <figure><img src="img/zone-02.webp" alt="A lit haveli at night" width="720" height="560" loading="lazy" /><figcaption>Diwali Bazaar</figcaption></figure>
+        <figure><img src="img/zone-05.webp" alt="A pink palace beside camels and stalls" width="720" height="560" loading="lazy" /><figcaption>Jaipur Ghewar Haat</figcaption></figure>
+        <figure><img src="img/zone-04.webp" alt="A steel bridge, a green auto and glass towers" width="720" height="560" loading="lazy" /><figcaption>Kolkata Sweet Street</figcaption></figure>
+        <figure><img src="img/zone-06.webp" alt="A white marble tomb among fountains" width="720" height="560" loading="lazy" /><figcaption>Agra Petha Market</figcaption></figure>
+        <figure><img src="img/zone-07.webp" alt="A palace outlined in bulbs, with an elephant" width="720" height="560" loading="lazy" /><figcaption>Mysore Palace Kitchen</figcaption></figure>
+        <figure><img src="img/zone-15.webp" alt="A stone gateway and skyscrapers at night" width="720" height="560" loading="lazy" /><figcaption>Mumbai Chowpatty</figcaption></figure>
+        <figure><img src="img/zone-19.webp" alt="Bowls of Holi colour and balloons" width="720" height="560" loading="lazy" /><figcaption>Holi Gujiya Party</figcaption></figure>
+        <figure><img src="img/zone-28.webp" alt="A snowy log café with pine trees and snowmen" width="720" height="560" loading="lazy" /><figcaption>Manali Snow Café</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap two">
+        <div>
+          <h2>Help when you're stuck</h2>
+          <ul class="boost">
+            <li><img src="img/pin.webp" alt="" /><div><b>Rolling pin</b><span>Smash one sweet or blocker.</span></div></li>
+            <li><img src="img/chakri.webp" alt="" /><div><b>Chakri</b><span>Clear a whole row and column.</span></div></li>
+            <li><img src="img/diya.webp" alt="" /><div><b>Diya start</b><span>Begin the level with a diya on the board.</span></div></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Good to know</h2>
+          <dl>
+            <div><dt>Free to play</dt><dd>The game is supported by ads. Reward videos are always your choice.</dd></div>
+            <div><dt>No account</dt><dd>No sign-up, and your progress stays on your phone.</dd></div>
+            <div><dt>Levels work offline</dt><dd>You only need a connection for ads.</dd></div>
+            <div><dt>Just for fun</dt><dd>Coins have no cash value and can't be bought with money or cashed out.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Indi Techs</span>
+      <nav><a href="../index.html">Indi Techs</a><a href="privacy.html">Privacy policy</a><a href="mailto:bodar.tirth@gmail.com?subject=Mithai%20Match">Contact</a></nav>
+    </div>
+  </footer>
+</body>
+</html>

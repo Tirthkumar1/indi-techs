@@ -103,6 +103,7 @@
     }
     .product-card.wf::before { background: linear-gradient(90deg, #6C47FF, #FFB3AF); }
     .product-card.pv::before { background: linear-gradient(90deg, #f5a623, #ffc880); }
+    .product-card.mm::before { background: linear-gradient(90deg, #e83e80, #f4b324); }
     .product-card:hover { border-color: var(--faint); transform: translateY(-4px); }
     .product-card:hover::before { opacity: 1; }
     .product-icon { font-size: 2.6rem; }
@@ -111,6 +112,7 @@
       text-transform: uppercase; padding: 4px 10px; border-radius: 6px; width: fit-content;
     }
     .product-badge.live { background: rgba(124,92,252,0.15); color: var(--accent); }
+    .product-badge.soon { background: rgba(232,62,128,0.16); color: #ff7fae; }
     .product-badge.new { background: rgba(245,166,35,0.15); color: #f5a623; }
     .product-name { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
     .product-desc { color: var(--muted); font-size: 0.92rem; line-height: 1.65; flex: 1; }
@@ -215,7 +217,7 @@
   <section id="products">
     <div class="section-label">Our Products</div>
     <h2 class="section-title">Things we've built</h2>
-    <p class="section-sub">Two products, two different problems — both built with the same care.</p>
+    <p class="section-sub">Three products, three different ideas — all built with the same care.</p>
 
     <div class="products">
 
@@ -243,6 +245,20 @@
           <span class="product-tag">Mobile App</span>
           <span class="product-tag">Android</span>
           <span class="product-tag">AI Tools</span>
+        </div>
+        <div class="product-link">View Product →</div>
+      </a>
+
+      <!-- Mithai Match -->
+      <a href="mithaimatch/index.html" class="product-card mm">
+        <div class="product-icon"><img src="mithaimatch/img/ladoo.webp" alt="" width="62" height="62" style="display:block;object-fit:contain" /></div>
+        <span class="product-badge soon">Coming Soon</span>
+        <div class="product-name">Mithai Match</div>
+        <div class="product-desc">A puzzle game about Indian sweets. 500 levels across 34 zones of India, with match-3 and four other kinds of puzzle.</div>
+        <div class="product-tags">
+          <span class="product-tag">Mobile Game</span>
+          <span class="product-tag">Android</span>
+          <span class="product-tag">Puzzle</span>
         </div>
         <div class="product-link">View Product →</div>
       </a>
@@ -323,6 +339,7 @@
     <div class="footer-links">
       <a href="wordfewer/index.html">WordFever</a>
       <a href="promptvault/index.html">PromptVault</a>
+      <a href="mithaimatch/index.html">Mithai Match</a>
       <a href="promptvault/privacy.html">Privacy Policy</a>
       <a href="mailto:bodar.tirth@gmail.com">Contact</a>
       <a href="https://tirthukumar-porfolio.netlify.app/" target="_blank">Portfolio</a>
