@@ -1,6 +1,6 @@
 # Indi Techs
 
-> Indi Techs is an independent app studio from India. Its main app is PromptVault, a free AI photo generator and prompt gallery for Android.
+> Indi Techs is an independent app studio from India. It makes three Android apps: PromptVault, a free AI photo generator and prompt gallery; WordFever, a word-chaining game; and Mithai Match, a puzzle game about Indian sweets.
 
 ## PromptVault
 
@@ -20,11 +20,18 @@ Mithai Match is a free puzzle game about Indian sweets for Android, coming soon 
 - Price: free, supported by ads. Reward videos are optional.
 - No account. Progress stays on the phone, and levels work offline.
 - No real money: coins have no cash value.
+- Rewards along the way: win streaks with free specials, a surprise box in every zone, zone star chests, a Mithai Gullak coin bank, a daily gift, and a Mithai Yatra album of postcards from each zone.
+- Six boosters that unlock as you play, sold for in-game coins in the Mithai Dukaan.
+
+## WordFever
+
+WordFever is a competitive word-chaining game for Android, live on Google Play. Chain words, beat friends and build streaks, in English, German, Gujarati and Hindi.
 
 ## Links
 
 - [Mithai Match website](https://indi-techs.netlify.app/mithaimatch/)
 - [Mithai Match privacy policy](https://indi-techs.netlify.app/mithaimatch/privacy.html)
+- [WordFever website](https://indi-techs.netlify.app/wordfewer/)
 - [PromptVault website](https://indi-techs.netlify.app/promptvault/): features and FAQ
 - [PromptVault on Google Play](https://play.google.com/store/apps/details?id=io.promptvault.app)
 - [Privacy policy](https://indi-techs.netlify.app/promptvault/privacy.html)
