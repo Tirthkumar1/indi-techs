@@ -25,7 +25,7 @@ Mithai Match is a free puzzle game about Indian sweets for Android, coming soon 
 
 ## WordFever
 
-WordFever is a competitive word-chaining game for Android, live on Google Play. Chain words, beat friends and build streaks, in English, German, Gujarati and Hindi.
+WordFever is a competitive word-chaining game for Android, in review on Google Play (coming soon). Chain words, beat friends and build streaks, in English, German, Gujarati and Hindi.
 
 ## Links
 
