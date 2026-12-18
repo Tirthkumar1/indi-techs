@@ -1,6 +1,6 @@
 # Indi Techs
 
-> Indi Techs is an independent app studio from India. It makes three Android apps: PromptVault, a free AI photo generator and prompt gallery; WordFever, a word-chaining game; and Mithai Match, a puzzle game about Indian sweets.
+> Indi Techs is an independent app studio from India. It makes four Android apps: PromptVault, a free AI photo generator and prompt gallery; WordFever, a word-chaining game; Mithai Match, a puzzle game about Indian sweets; and Patang Baaz, a kite fighting game.
 
 ## PromptVault
 
@@ -23,6 +23,17 @@ Mithai Match is a free puzzle game about Indian sweets for Android, coming soon 
 - Rewards along the way: win streaks with free specials, a surprise box in every zone, zone star chests, a Mithai Gullak coin bank, a daily gift, and a Mithai Yatra album of postcards from each zone.
 - Six boosters that unlock as you play, sold for in-game coins in the Mithai Dukaan.
 
+## Patang Baaz: Patang Wala Game
+
+Patang Baaz is a free first-person kite fighting game for Android, coming soon to Google Play. You fly your patang from a rooftop, catch rival kites in a pech and cut them with your manjha.
+
+- 64 fights across 8 cities (Ahmedabad, Jaipur, Varanasi, Old Delhi, Amritsar, Hyderabad, Mumbai, Tukkal Night), each city ending with an Ustad fight.
+- Endless Pech with waves, a daily challenge, and the Uttarayan Utsav event (7 to 21 January).
+- Simple gestures: swipe to steer, flick for kheench, hold for dheel, tap for jhatka.
+- 26 kites in 5 shapes, 13 manjhas, 5 charkhis, rooftop decorations, daily missions and a free Patang Pass.
+- In English, Hindi, Gujarati, Marathi, Punjabi, Bengali and Telugu.
+- Price: free, supported by ads. Reward videos are optional. No account; progress stays on the phone. No real money: coins have no cash value.
+
 ## WordFever
 
 WordFever is a competitive word-chaining game for Android, in review on Google Play (coming soon). Chain words, beat friends and build streaks, in English, German, Gujarati and Hindi.
@@ -31,6 +42,8 @@ WordFever is a competitive word-chaining game for Android, in review on Google P
 
 - [Mithai Match website](https://indi-techs.netlify.app/mithaimatch/)
 - [Mithai Match privacy policy](https://indi-techs.netlify.app/mithaimatch/privacy.html)
+- [Patang Baaz website](https://indi-techs.netlify.app/patangbaaz/)
+- [Patang Baaz privacy policy](https://indi-techs.netlify.app/patangbaaz/privacy.html)
 - [WordFever website](https://indi-techs.netlify.app/wordfewer/)
 - [PromptVault website](https://indi-techs.netlify.app/promptvault/): features and FAQ
 - [PromptVault on Google Play](https://play.google.com/store/apps/details?id=io.promptvault.app)
