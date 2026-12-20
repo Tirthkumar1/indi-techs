@@ -74,7 +74,7 @@
   <main class="container">
     <div class="eyebrow">Legal</div>
     <h1>Privacy Policy</h1>
-    <div class="updated">Last updated: November 19, 2026</div>
+    <div class="updated">Last updated: December 20, 2026</div>
 
     <p class="intro">This policy explains how PromptVault ("we", "our", "us"), an Android app made by Indi Techs, handles information when you use the app. PromptVault works without an account, and we collect as little as we can. Using the app is also subject to our <a href="terms.html">Terms of Use</a>.</p>
 
@@ -123,10 +123,11 @@
       <li><strong>Usage and safety records.</strong> For each generation we record the time, the prompt used, whether it succeeded or was blocked by our safety checks, and how long it took.</li>
       <li><strong>Network information.</strong> Like any website or app server, our server receives your IP address with each request. We use it only briefly to limit abuse (for example, how many new app IDs one connection creates per hour) and do not keep it longer than 2 hours.</li>
       <li><strong>Push notification token.</strong> If you allow notifications, the app registers a push token that lets us send alerts to your device. It is linked to your anonymous ID.</li>
-      <li><strong>Advertising data.</strong> Google AdMob may collect device identifiers such as the advertising ID, plus basic device and usage information (see Section 8).</li>
+      <li><strong>Advertising data.</strong> Google AdMob may collect device identifiers such as the advertising ID, approximate location worked out from your IP address, how you interact with ads and the app, and diagnostics about ad performance (see Section 8).</li>
+      <li><strong>Ad diagnostics.</strong> When an ad loads or fails, the app tells our server which ad type it was and the error code. We only keep daily totals of these codes, not linked to your app ID, to find and fix ad problems.</li>
       <li><strong>On-device only.</strong> Your Vault (saved prompts), light or dark theme, grid layout, which stories you have watched and onboarding progress are stored only on your phone.</li>
     </ul>
-    <p>We do <strong>not</strong> collect your name, email address, phone number, contacts, precise location or the other photos on your phone.</p>
+    <p>We do <strong>not</strong> collect your name, email address, phone number, contacts, precise location, audio or the other photos on your phone.</p>
 
     <h2 id="use"><span class="n">2.</span>How we use it</h2>
     <ul>
@@ -174,7 +175,7 @@
     <p>If you allow notifications, we may occasionally tell you when new prompts are added: at most one every few hours, and none at night (India time). Notifications are delivered through Expo's push service and Google Firebase Cloud Messaging. You can turn them off at any time in <strong>Settings → Apps → PromptVault → Notifications</strong>. If a token stops working, we delete it.</p>
 
     <h2 id="ads"><span class="n">8.</span>Advertising &amp; consent</h2>
-    <p>PromptVault is free and supported by ads from <strong>Google AdMob</strong>: banner ads, ads between Stories and in the gallery, and optional rewarded ads before generating. AdMob may use your device's advertising ID and similar information to show and measure ads.</p>
+    <p>PromptVault is free and supported by ads from <strong>Google AdMob</strong>: banner ads, ads between Stories and in the gallery, and optional rewarded ads before generating. AdMob may use your device's advertising ID, approximate location (from your IP address), information about your device and how you interact with ads to show, measure and protect ads against fraud. Google acts under its own privacy policy for this.</p>
     <ul>
       <li><strong>EU, EEA, UK and Switzerland:</strong> before any ads load, the app shows Google's consent form so you can choose how your data is used for ads. You can change your choice at any time with <strong>Ad privacy settings</strong> at the bottom of the Vault screen.</li>
       <li><strong>Everywhere:</strong> you can reset or delete your advertising ID, or opt out of personalised ads, in <strong>Settings → Google → Ads</strong> on Android.</li>
@@ -187,6 +188,7 @@
       <li><strong>Notifications:</strong> optional, for "new prompts" alerts.</li>
       <li><strong>Internet:</strong> needed to load the gallery, generate images and show ads.</li>
     </ul>
+    <p>PromptVault does <strong>not</strong> ask for access to your microphone, camera, contacts or location.</p>
 
     <h2 id="third"><span class="n">10.</span>Service providers</h2>
     <div class="table-wrap">
@@ -195,7 +197,7 @@
         <tbody>
           <tr><td>Cloudflare (Workers, D1, R2)</td><td>Our server, database and image storage</td><td>Anonymous ID, submissions, reports, generated images, usage records, push tokens, IP address (briefly)</td></tr>
           <tr><td>Cloudflare Workers AI</td><td>Creates AI images and runs the safety checks</td><td>Your reference photo, prompt and generated image, during processing only</td></tr>
-          <tr><td>Google AdMob</td><td>Shows ads and the EU consent form</td><td>Advertising ID, device and usage info, consent choices</td></tr>
+          <tr><td>Google AdMob</td><td>Shows ads and the EU consent form</td><td>Advertising ID, approximate location (from IP address), device info, app and ad interactions, ad diagnostics, consent choices</td></tr>
           <tr><td>Expo &amp; Firebase Cloud Messaging</td><td>Delivers notifications</td><td>Push token</td></tr>
           <tr><td>Expo Updates &amp; Google Play</td><td>Delivers app updates and update prompts</td><td>App version and basic device info</td></tr>
           <tr><td>Facebook (Meta)</td><td>Our public Page</td><td>Approved gallery images and prompts (Section 6)</td></tr>
@@ -210,7 +212,7 @@
       <li><strong>Generated images:</strong> deleted automatically after 1 day (the app's link expires after 1 hour), unless you report one, in which case a copy is kept until the report is reviewed.</li>
       <li><strong>Gallery submissions:</strong> kept while the app is running, unless you ask us to remove them. Rejected submissions are deleted.</li>
       <li><strong>Reports:</strong> kept as long as needed to review them and act on them.</li>
-      <li><strong>Generation and safety records:</strong> deleted after 30 days. <strong>IP-based abuse counters:</strong> deleted after 2 hours.</li>
+      <li><strong>Generation and safety records:</strong> deleted after 30 days. <strong>Ad diagnostics:</strong> daily totals only, not linked to you. <strong>IP-based abuse counters:</strong> deleted after 2 hours.</li>
       <li><strong>Daily limit counters:</strong> reset every day. <strong>Push tokens:</strong> kept until they stop working or you uninstall the app.</li>
       <li><strong>On-device data:</strong> removed when you clear the app's data or uninstall it.</li>
     </ul>
