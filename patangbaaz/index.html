@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noai, noimageai" />
   <title>Patang Baaz: Patang Wala Game — Kite Fighting Game for Android</title>
-  <meta name="description" content="Patang Baaz is a free first-person kite fighting game for Android. Fly your patang from the rooftop, catch rivals in a pech and cut them with your manjha, across 64 fights in 8 Indian cities. Coming soon to Google Play." />
+  <meta name="description" content="Patang Baaz is a free first-person kite fighting game for Android. Fly your patang from the rooftop, catch rivals in a pech and cut them with your manjha: Endless Pech, 64 fights in 8 Indian cities, 48 kites in 7 shapes, 7 languages. Coming soon to Google Play." />
   <link rel="canonical" href="https://indi-techs.netlify.app/patangbaaz/" />
   <meta property="og:url" content="https://indi-techs.netlify.app/patangbaaz/" />
   <meta property="og:title" content="Patang Baaz: Patang Wala Game" />
@@ -12,104 +13,154 @@
   <meta property="og:image" content="https://indi-techs.netlify.app/patangbaaz/img/og.jpg" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="theme-color" content="#1b1238" />
+  <meta name="theme-color" content="#1a1433" />
   <link rel="icon" href="img/favicon.png" type="image/png" />
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"VideoGame","name":"Patang Baaz: Patang Wala Game","alternateName":"Patang Baaz","description":"A free first-person kite fighting game: fly from the rooftop, catch rival kites in a pech and cut them with your manjha, across 64 fights in 8 Indian cities.","genre":["Action","Sports","Casual"],"gamePlatform":"Android","operatingSystem":"Android","applicationCategory":"Game","inLanguage":["en","hi","gu","mr","pa","bn","te"],"url":"https://indi-techs.netlify.app/patangbaaz/","image":"https://indi-techs.netlify.app/patangbaaz/img/og.jpg","publisher":{"@type":"Organization","name":"Indi Techs","url":"https://indi-techs.netlify.app/"}}
+  {"@context":"https://schema.org","@type":"VideoGame","name":"Patang Baaz: Patang Wala Game","alternateName":"Patang Baaz","description":"A free first-person kite fighting game: fly from the rooftop, catch rival kites in a pech and cut them with your manjha. Endless Pech, 64 fights in 8 Indian cities, 48 kites in 7 shapes.","genre":["Action","Sports","Casual"],"gamePlatform":"Android","operatingSystem":"Android","applicationCategory":"Game","inLanguage":["en","hi","gu","mr","pa","bn","te"],"url":"https://indi-techs.netlify.app/patangbaaz/","image":"https://indi-techs.netlify.app/patangbaaz/img/og.jpg","publisher":{"@type":"Organization","name":"Indi Techs","url":"https://indi-techs.netlify.app/"}}
   </script>
   <style>
+    /* The game's own look: deep violet night, chunky bevelled tiles, the fire gradient. */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     :root {
-      --night: #120c28; --indigo: #1b1238; --panel: #241a4a; --line: rgba(255,255,255,0.1);
-      --saffron: #ff9f1c; --rani: #ff3d7f; --gold: #ffd166; --text: #f6efff; --muted: #b9acd6;
-      --grad: linear-gradient(90deg, #ff9f1c, #ff3d7f);
+      --night: #120d2a; --deep: #1a1433; --panel: #2a2058; --panel2: #352872; --line: rgba(255, 255, 255, 0.14);
+      --fire: linear-gradient(180deg, #ffb020, #ff3d7f); --fire-h: linear-gradient(90deg, #ff9f1c, #ff3d7f);
+      --green: linear-gradient(180deg, #2ee59d, #08a86b); --blue: linear-gradient(180deg, #4aa8ff, #1a5fd6);
+      --violet: linear-gradient(180deg, #a66bff, #6a2fd6); --gold: linear-gradient(180deg, #ffd25a, #f0901a);
+      --text: #fff; --muted: #c5b8ec; --sun: #ffd166;
+      --bevel: inset 0 -6px 0 rgba(0, 0, 0, 0.28), inset 0 2px 0 rgba(255, 255, 255, 0.35);
       --font: 'Baloo 2', system-ui, -apple-system, 'Segoe UI', sans-serif;
     }
     html { scroll-behavior: smooth; }
     body { font-family: var(--font); font-size: 18px; line-height: 1.5; color: var(--text); background: var(--night); overflow-x: hidden; }
     img { display: block; max-width: 100%; height: auto; }
     h1, h2, h3 { font-weight: 800; line-height: 1.05; text-wrap: balance; }
-    h2 { font-size: clamp(2rem, 5vw, 3rem); margin-bottom: 12px; }
-    h2 em { font-style: normal; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
-    .lead { max-width: 58ch; color: var(--muted); margin-bottom: 36px; }
-    a { color: var(--gold); text-underline-offset: 3px; }
-    a:focus-visible { outline: 3px solid var(--rani); outline-offset: 3px; border-radius: 8px; }
+    h2 { font-size: clamp(2rem, 5vw, 3.1rem); margin-bottom: 12px; }
+    h2 em { font-style: normal; background: var(--fire-h); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .wrap { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    .lead { max-width: 60ch; color: var(--muted); margin-bottom: 36px; font-size: 1.08rem; }
+    a { color: var(--sun); text-underline-offset: 3px; }
+    a:focus-visible, .tile:focus-visible { outline: 3px solid #ff3d7f; outline-offset: 3px; border-radius: 12px; }
+    .eyebrow { display: inline-block; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--sun); margin-bottom: 8px; }
 
-    /* Hero: the evening sky over the rooftops */
-    .hero { background: linear-gradient(180deg, #1b1238 0%, #3a2266 45%, #b2456e 80%, #ff9f1c 120%); position: relative; overflow: hidden; }
-    .bar { display: flex; justify-content: space-between; align-items: center; padding-top: 18px; }
-    .bar a { color: #fff; text-decoration: none; font-weight: 700; padding: 6px 0; opacity: 0.85; }
-    .bar a:hover { opacity: 1; text-decoration: underline; }
-    .hero-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 48px; align-items: center; padding: 48px 0 84px; }
-    .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
-    .brand img { width: 96px; border-radius: 24px; box-shadow: 0 12px 30px rgba(0,0,0,0.35); }
-    h1 { font-size: clamp(3.2rem, 8vw, 5.6rem); line-height: 0.9; }
-    h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
-    .tag { font-size: clamp(1.2rem, 2.6vw, 1.6rem); font-weight: 800; color: var(--gold); margin-top: 6px; }
-    .hero p.say { font-size: clamp(1.1rem, 2.2vw, 1.3rem); font-weight: 500; max-width: 36ch; margin-bottom: 28px; color: #f1e6ff; }
-    .soon { display: inline-block; background: var(--grad); color: #fff; font-weight: 800; font-size: 1.15rem;
-            padding: 13px 28px 14px; border-radius: 999px; box-shadow: 0 10px 26px rgba(255, 61, 127, 0.4); }
-    .shot { border-radius: 22px; overflow: hidden; border: 6px solid #0c0820; box-shadow: 0 24px 60px rgba(0,0,0,0.5); transform: rotate(-1.5deg); }
+    /* Hero: the sunset sky of the Jaipur fights */
+    .hero { position: relative; overflow: hidden; background: radial-gradient(1200px 600px at 75% 0%, #ff9f6b 0%, rgba(255, 159, 107, 0) 60%), linear-gradient(180deg, #2b1b5e 0%, #6a2d6e 45%, #d4566e 78%, #ffb35c 100%); }
+    .hero::after { content: ''; position: absolute; inset: auto 0 0 0; height: 90px; background: linear-gradient(180deg, rgba(18, 13, 42, 0), var(--night)); }
+    .kite { position: absolute; width: 46px; height: 46px; transform: rotate(45deg); border-radius: 4px; opacity: 0.9; animation: float 7s ease-in-out infinite; }
+    .kite::before { content: ''; position: absolute; inset: 0; background: linear-gradient(135deg, transparent 49%, rgba(255, 255, 255, 0.5) 50%, transparent 52%), linear-gradient(45deg, transparent 49%, rgba(255, 255, 255, 0.5) 50%, transparent 52%); }
+    .k1 { top: 62%; left: 2%; background: linear-gradient(135deg, #ffd166 50%, #ff3d7f 50%); }
+    .k2 { top: 9%; left: 46%; width: 30px; height: 30px; background: linear-gradient(135deg, #06d6a0 50%, #1982c4 50%); animation-delay: -2s; }
+    .k3 { top: 30%; right: 4%; width: 34px; height: 34px; background: linear-gradient(135deg, #fff 50%, #e63946 50%); animation-delay: -4s; }
+    @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 10px -14px; } }
+    .bar { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding-top: 18px; }
+    .bar a { color: #fff; text-decoration: none; font-weight: 800; padding: 7px 16px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16); }
+    .bar a:hover { background: rgba(0, 0, 0, 0.35); }
+    .hero-grid { position: relative; z-index: 2; display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 48px; align-items: center; padding: 44px 0 110px; }
+    .brand { display: flex; align-items: center; gap: 18px; margin-bottom: 20px; }
+    .brand img { width: 96px; border-radius: 26px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35), inset 0 0 0 2px #fff; }
+    h1 { font-size: clamp(3.2rem, 8vw, 5.8rem); line-height: 0.88; text-shadow: 0 4px 0 rgba(0, 0, 0, 0.2); }
+    h1 span { background: linear-gradient(180deg, #ffd166, #ff9f1c); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .tag { font-size: clamp(1.2rem, 2.6vw, 1.6rem); font-weight: 800; color: var(--sun); margin-top: 6px; }
+    .say { font-size: clamp(1.1rem, 2.2vw, 1.32rem); font-weight: 600; max-width: 36ch; margin-bottom: 26px; color: #fff3f6; }
+    .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 22px; padding: 14px 26px 16px; font-weight: 800; font-size: 1.2rem; color: #fff; text-decoration: none; box-shadow: var(--bevel), 0 10px 24px rgba(0, 0, 0, 0.3); }
+    .btn.fire { background: var(--fire); }
+    .btn.ghost { background: rgba(26, 20, 51, 0.55); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.25); font-size: 1.05rem; }
+    .btn small { display: block; font-size: 0.8rem; font-weight: 700; opacity: 0.9; line-height: 1; }
+    .phone { border-radius: 30px; padding: 10px; background: #0d0a1f; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.55), inset 0 0 0 2px rgba(255, 255, 255, 0.12); transform: rotate(-2deg); }
+    .phone img { border-radius: 22px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+    .chip { font-size: 0.92rem; font-weight: 800; padding: 6px 14px; border-radius: 999px; background: rgba(0, 0, 0, 0.25); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.16); }
 
     section { padding: 84px 0; }
-    .alt { background: var(--indigo); }
+    .alt { background: var(--deep); }
 
-    /* Controls */
-    .moves { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-    .card { background: var(--panel); border: 1px solid var(--line); border-radius: 24px; padding: 24px 22px 26px; }
-    .card .ic { font-size: 2rem; margin-bottom: 10px; }
-    .card h3 { font-size: 1.4rem; margin-bottom: 4px; }
-    .card h3 small { display: block; font-size: 0.95rem; color: var(--gold); font-weight: 700; }
-    .card p { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+    /* Moves: the four gestures as the game's coloured tiles */
+    .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .tile { border-radius: 26px; padding: 22px 20px 24px; box-shadow: var(--bevel), 0 12px 28px rgba(0, 0, 0, 0.3); }
+    .tile.g { background: var(--green); } .tile.b { background: var(--blue); } .tile.v { background: var(--violet); } .tile.o { background: var(--gold); }
+    .tile .ic { font-size: 2.1rem; margin-bottom: 8px; filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.2)); }
+    .tile h3 { font-size: 1.5rem; }
+    .tile h3 small { display: block; font-size: 1rem; opacity: 0.9; }
+    .tile p { font-size: 1rem; line-height: 1.4; margin-top: 6px; color: rgba(255, 255, 255, 0.92); }
 
-    /* Screens */
-    .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    .gallery figure { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); background: #0c0820; }
-    .gallery figcaption { padding: 12px 16px 14px; color: var(--muted); font-size: 1rem; }
+    /* Endless: the top mode, like the home screen's hero card */
+    .endless { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .hero-card { display: flex; align-items: center; gap: 16px; border-radius: 28px; padding: 18px 22px; background: var(--fire); box-shadow: var(--bevel), 0 16px 40px rgba(255, 61, 127, 0.35); margin-bottom: 22px; }
+    .hero-card .inf { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font-size: 2.2rem; font-weight: 800; background: rgba(0, 0, 0, 0.18); box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.4); }
+    .hero-card b { font-size: 1.9rem; display: block; line-height: 1; }
+    .hero-card .pill { display: inline-block; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; padding: 2px 10px; border-radius: 999px; background: rgba(0, 0, 0, 0.22); margin-bottom: 4px; }
+    ul.ticks { list-style: none; display: grid; gap: 10px; }
+    ul.ticks li { padding-left: 34px; position: relative; color: var(--muted); }
+    ul.ticks li b { color: #fff; }
+    ul.ticks li::before { content: '✓'; position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 0.8rem; font-weight: 800; background: var(--green); box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.25); }
+    .shot { border-radius: 24px; overflow: hidden; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 2px rgba(255, 255, 255, 0.1); background: #0d0a1f; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 18px; }
+    .gallery figure { grid-column: span 3; border-radius: 24px; overflow: hidden; background: var(--panel); box-shadow: var(--bevel), 0 14px 34px rgba(0, 0, 0, 0.35); }
+    .gallery figure.s2 { grid-column: span 2; }
+    .gallery figcaption { padding: 12px 18px 16px; font-weight: 700; font-size: 1rem; }
+    .gallery figcaption span { display: block; color: var(--muted); font-weight: 500; font-size: 0.95rem; }
 
     /* Cities */
     .cities { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; counter-reset: c; }
-    .city { background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 18px 18px 20px; counter-increment: c; }
-    .city::before { content: counter(c); display: inline-grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--grad); font-weight: 800; font-size: 0.95rem; margin-bottom: 8px; }
+    .city { border-radius: 22px; padding: 16px 18px 18px; counter-increment: c; background: linear-gradient(180deg, var(--panel2), var(--panel)); box-shadow: var(--bevel); }
+    .city::before { content: counter(c); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--fire); font-weight: 800; box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.25); margin-bottom: 8px; }
     .city b { display: block; font-size: 1.2rem; }
     .city span { color: var(--muted); font-size: 0.98rem; }
+    .city small { display: block; color: var(--sun); font-weight: 700; font-size: 0.85rem; margin-top: 2px; }
 
+    /* Feature cards */
     .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card { border-radius: 24px; padding: 22px 22px 24px; background: linear-gradient(180deg, var(--panel2), var(--panel)); box-shadow: var(--bevel), 0 12px 28px rgba(0, 0, 0, 0.25); }
+    .card .ic { width: 52px; height: 52px; border-radius: 16px; display: grid; place-items: center; font-size: 1.7rem; margin-bottom: 12px; box-shadow: var(--bevel); }
+    .card .ic.g { background: var(--green); } .card .ic.b { background: var(--blue); } .card .ic.v { background: var(--violet); } .card .ic.o { background: var(--gold); } .card .ic.f { background: var(--fire); }
+    .card h3 { font-size: 1.35rem; margin-bottom: 4px; }
+    .card p { color: var(--muted); font-size: 1rem; line-height: 1.45; }
+
+    /* Lucky charkhi + shop */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center; }
+    .split.rev > :first-child { order: 2; }
 
     /* Languages */
     .langs { display: flex; flex-wrap: wrap; gap: 12px; }
-    .lang { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 12px 18px; }
-    .lang b { display: block; font-size: 1.15rem; }
-    .lang span { color: var(--gold); font-weight: 700; }
-
+    .lang { border-radius: 20px; padding: 12px 18px 14px; background: linear-gradient(180deg, var(--panel2), var(--panel)); box-shadow: var(--bevel); }
+    .lang b { display: block; font-size: 1.2rem; }
+    .lang span { color: var(--sun); font-weight: 800; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-    dl { display: grid; gap: 20px; margin-top: 8px; }
+    dl { display: grid; gap: 18px; margin-top: 8px; }
     dt { font-weight: 800; font-size: 1.2rem; }
     dd { color: var(--muted); }
 
-    footer { background: #0b0718; color: var(--muted); padding: 34px 0; font-size: 1rem; }
+    .final { text-align: center; background: radial-gradient(800px 400px at 50% 120%, #ff9f1c55, transparent), var(--deep); }
+    .final h2 { margin-bottom: 18px; }
+    .final .cta { justify-content: center; }
+
+    footer { background: #0a0718; color: var(--muted); padding: 34px 0; font-size: 1rem; }
     footer .wrap { display: flex; flex-wrap: wrap; gap: 12px 28px; justify-content: space-between; }
     footer nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
     footer a { color: #fff; }
 
     @media (max-width: 900px) {
-      .hero-grid, .two { grid-template-columns: 1fr; }
-      .hero-grid { padding-top: 28px; }
-      .moves, .cities { grid-template-columns: 1fr 1fr; }
-      .grid3, .gallery { grid-template-columns: 1fr; }
+      .hero-grid, .two, .endless, .split { grid-template-columns: 1fr; }
+      .split.rev > :first-child { order: 0; }
+      .hero-grid { padding-top: 26px; }
+      .tiles, .cities { grid-template-columns: 1fr 1fr; }
+      .grid3 { grid-template-columns: 1fr; }
+      .gallery { grid-template-columns: 1fr; } .gallery figure, .gallery figure.s2 { grid-column: auto; }
       section { padding: 60px 0; }
     }
-    @media (max-width: 520px) { .moves, .cities { grid-template-columns: 1fr; } .brand img { width: 72px; } }
-    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media (max-width: 520px) { .tiles, .cities { grid-template-columns: 1fr; } .brand img { width: 72px; } .kite { display: none; } }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .kite { animation: none; } }
   </style>
 </head>
 <body>
   <header class="hero">
+    <i class="kite k1"></i><i class="kite k2"></i><i class="kite k3"></i>
     <div class="wrap">
       <div class="bar"><a href="../index.html">← Indi Techs</a><a href="privacy.html">Privacy</a></div>
       <div class="hero-grid">
@@ -122,9 +173,13 @@
             </div>
           </div>
           <p class="say">Climb onto the roof, let out your manjha and fight for the sky. Catch rival kites in a pech, cut them loose and shout Kai Po Che!</p>
-          <span class="soon">Coming soon to Android</span>
+          <div class="cta">
+            <span class="btn fire">▶ Coming soon<small>on Google Play</small></span>
+            <a class="btn ghost" href="#endless">♾ See Endless Pech</a>
+          </div>
+          <div class="chips"><span class="chip">Free</span><span class="chip">No sign-up</span><span class="chip">Plays offline</span><span class="chip">7 languages</span></div>
         </div>
-        <div class="shot"><img src="img/pech-sunset.webp" alt="First-person view from a rooftop: your kite in a pech with rival kites over a sunset city" width="1280" height="640" /></div>
+        <div class="phone"><img src="img/pech-sunset.webp" alt="First-person view from a Jaipur rooftop at sunset: your red and white kite with rival kites and their names all around" width="1600" height="720" /></div>
       </div>
     </div>
   </header>
@@ -132,73 +187,112 @@
   <main>
     <section>
       <div class="wrap">
+        <span class="eyebrow">How you fly</span>
         <h2>Fly it like you're <em>on the terrace</em></h2>
-        <p class="lead">You see the sky through your own eyes, with the charkhi in your hand. Every kite fighter's move is one simple gesture.</p>
-        <div class="moves">
-          <article class="card"><div class="ic">👆</div><h3>Swipe<small>Steer</small></h3><p>Turn your patang left and right to line up a rival's string.</p></article>
-          <article class="card"><div class="ic">⚡</div><h3>Flick<small>Kheench</small></h3><p>Pull the line in fast. In a pech, a quick kheench saws through their manjha.</p></article>
-          <article class="card"><div class="ic">✋</div><h3>Hold<small>Dheel</small></h3><p>Let the line out. Give dheel in strong wind and let your string do the cutting.</p></article>
-          <article class="card"><div class="ic">💥</div><h3>Tap<small>Jhatka</small></h3><p>A sharp jerk that makes your kite dive. Use it to get above a rival's line.</p></article>
+        <p class="lead">You see the sky through your own eyes, with the charkhi in your hands. Every kite fighter's move is one simple gesture, and the faster you flick, the harder you pull.</p>
+        <div class="tiles">
+          <article class="tile g"><div class="ic">👆</div><h3>Swipe<small>Steer</small></h3><p>Turn your patang's tip left and right to line up a rival's string.</p></article>
+          <article class="tile b"><div class="ic">⚡</div><h3>Flick<small>Kheench</small></h3><p>Pull the line in fast. In a pech, a quick kheench saws through their manjha.</p></article>
+          <article class="tile v"><div class="ic">✋</div><h3>Hold<small>Dheel</small></h3><p>Let the line out. Give dheel and let your string do the cutting.</p></article>
+          <article class="tile o"><div class="ic">💥</div><h3>Tap<small>Jhatka</small></h3><p>A sharp jerk that makes your kite dive, to get above a rival's line.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="endless">
+      <div class="wrap endless">
+        <div>
+          <span class="eyebrow">The top mode</span>
+          <div class="hero-card"><span class="inf">∞</span><div><span class="pill">🔥 Top mode</span><b>Endless Pech</b>How many can you cut?</div></div>
+          <ul class="ticks">
+            <li><b>Waves that never stop.</b> Rivals keep coming and get sharper with every cut.</li>
+            <li><b>A Baaz every 10 cuts.</b> The wave's leader flies straight at your string.</li>
+            <li><b>Hunters and Ustads</b> wait until your kite is in reach, then strike.</li>
+            <li><b>Flames at 5, 7, 10 and 15 cuts,</b> and the band on the next roof plays harder.</li>
+          </ul>
+        </div>
+        <div class="shot"><img src="img/endless.webp" alt="Endless Pech: a blue sky full of rival kites with their names, a hunter among them" width="1600" height="720" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <span class="eyebrow">Real physics</span>
+        <h2>Every pech is <em>real</em></h2>
+        <p class="lead">Wind, line length and manjha sharpness all matter. Crossed strings saw against each other until one snaps. A cut kite drifts away with its loose line, and you can catch it to loot it.</p>
+        <div class="gallery">
+          <figure><img src="img/pech-night.webp" alt="Tukkal Night: kites under the stars over a city with lit windows" width="1600" height="720" loading="lazy" /><figcaption>Tukkal Night<span>Lantern-lit fights and fireworks after dark</span></figcaption></figure>
+          <figure><img src="img/dusk.webp" alt="Hyderabad at dusk: a purple and orange sky full of kites" width="1600" height="720" loading="lazy" /><figcaption>Hyderabad<span>Sankranti dusk</span></figcaption></figure>
+          <figure class="s2"><img src="img/storm.webp" alt="Mumbai storm: grey clouds, rain and kites" width="1600" height="720" loading="lazy" /><figcaption>Mumbai<span>Storm over the chawls</span></figcaption></figure>
+          <figure class="s2"><img src="img/rooftop-day.webp" alt="A daytime view over rooftops packed with houses, trees and kites" width="1600" height="720" loading="lazy" /><figcaption>The mohalla<span>Rooftops, water tanks, washing lines</span></figcaption></figure>
+          <figure class="s2"><img src="img/home.webp" alt="The game's home screen: Endless Pech, Play, Shop, Daily, Lucky Charkhi and Uttarayan Utsav" width="1600" height="720" loading="lazy" /><figcaption>Your home roof<span>Every mode one tap away</span></figcaption></figure>
         </div>
       </div>
     </section>
 
     <section class="alt">
       <div class="wrap">
-        <h2>Every pech is <em>real physics</em></h2>
-        <p class="lead">Wind, line length and manjha sharpness all matter. Crossed strings saw against each other until one snaps. When a kite is cut, it drifts away with its loose line, and you can catch it to loot it.</p>
-        <div class="gallery">
-          <figure><img src="img/pech-night.webp" alt="A night fight: a pink rival kite close up as strings cross" width="1280" height="640" loading="lazy" /><figcaption>Tukkal Night: lantern-lit fights after dark</figcaption></figure>
-          <figure><img src="img/endless.webp" alt="Endless mode: a pech in progress with sparks on the string" width="1280" height="640" loading="lazy" /><figcaption>Endless Pech: how many can you cut?</figcaption></figure>
-          <figure><img src="img/rooftop-day.webp" alt="A daytime sky full of kites over rooftops and an open ground" width="1280" height="640" loading="lazy" /><figcaption>A crowded sky, a different city every 8 levels</figcaption></figure>
-          <figure><img src="img/home.webp" alt="The game's home screen with Play, levels, endless, missions and shop" width="1280" height="640" loading="lazy" /><figcaption>Levels, missions, shop and your own patang workshop</figcaption></figure>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
+        <span class="eyebrow">Campaign</span>
         <h2>8 cities, <em>64 fights</em></h2>
         <p class="lead">Each city has its own sky, weather and festival. The last fight in every city is against its Ustad.</p>
         <div class="cities">
-          <div class="city"><b>Ahmedabad</b><span>Uttarayan rooftops</span></div>
-          <div class="city"><b>Jaipur</b><span>Pink city sunset</span></div>
-          <div class="city"><b>Varanasi</b><span>Morning by the ghats</span></div>
-          <div class="city"><b>Old Delhi</b><span>15 August skies</span></div>
-          <div class="city"><b>Amritsar</b><span>Basant in yellow</span></div>
-          <div class="city"><b>Hyderabad</b><span>Sankranti dusk</span></div>
-          <div class="city"><b>Mumbai</b><span>Storm over the chawls</span></div>
-          <div class="city"><b>Tukkal Night</b><span>Lanterns and legends</span></div>
+          <div class="city"><b>Ahmedabad</b><span>Uttarayan rooftops</span><small>Ustad Kanubhai</small></div>
+          <div class="city"><b>Jaipur</b><span>Pink city sunset</span><small>Rao Rathore</small></div>
+          <div class="city"><b>Varanasi</b><span>Morning by the ghats</span><small>Bholu Mallah</small></div>
+          <div class="city"><b>Old Delhi</b><span>15 August skies</span><small>Sultan-e-Patang</small></div>
+          <div class="city"><b>Amritsar</b><span>Basant in yellow</span><small>Basant Baba</small></div>
+          <div class="city"><b>Hyderabad</b><span>Sankranti dusk</span><small>Nawab Mirza</small></div>
+          <div class="city"><b>Mumbai</b><span>Storm over the chawls</span><small>Toofan Singh</small></div>
+          <div class="city"><b>Tukkal Night</b><span>Lanterns and legends</span><small>Raat ka Raja</small></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap split">
+        <div class="shot"><img src="img/shop.webp" alt="The shop: kites of every shape and colour with their speed, turn and pull" width="1320" height="760" loading="lazy" /></div>
+        <div>
+          <span class="eyebrow">Shop</span>
+          <h2>Make your <em>patang</em> yours</h2>
+          <p class="lead">Earn coins by playing and spend them in one shop. Everything is earned in the game: there is no real money.</p>
+          <ul class="ticks">
+            <li><b>48 kites in 7 real shapes:</b> Patang, Guddi, Pari, Dedh Kanni, Tukkal, Ghensiyo and Chhakona. Each shape flies differently.</li>
+            <li><b>13 manjhas and 10 charkhis,</b> from Cotton Sutta to Heera Manjha and the Ustad Charkhi.</li>
+            <li><b>Paint your own patang</b> and decorate your rooftop.</li>
+            <li><b>Limited festival kites,</b> and a free kite to fly for a day, every day.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section class="alt">
-      <div class="wrap">
-        <h2>More ways to <em>fight</em></h2>
-        <p class="lead">Fights come with different goals: cut a set number of kites, loot falling ones, beat the clock, survive, or play with one kite and no spare.</p>
-        <div class="grid3">
-          <article class="card"><div class="ic">♾️</div><h3>Endless Pech</h3><p>Rivals keep coming in waves. Every 10 cuts a Baaz leader joins the sky, and the rivals get sharper as your manjha does.</p></article>
-          <article class="card"><div class="ic">📅</div><h3>Daily Challenge</h3><p>A new fight every day with a coin bonus for finishing it.</p></article>
-          <article class="card"><div class="ic">🪁</div><h3>Uttarayan Utsav</h3><p>A festival event from 7 to 21 January: a packed Ahmedabad sky, an event cut counter and a special kite to win.</p></article>
-          <article class="card"><div class="ic">🦅</div><h3>Baaz hunters</h3><p>Cut too many kites and the mohalla notices. Expert flyers come hunting for you.</p></article>
-          <article class="card"><div class="ic">😤</div><h3>Badla</h3><p>The last flyer who cut you comes back next match. Cut them for double coins.</p></article>
-          <article class="card"><div class="ic">🌬️</div><h3>Weather</h3><p>Gusts, lulls and wind shifts change how your kite flies and how a pech goes.</p></article>
+      <div class="wrap split rev">
+        <div class="shot"><img src="img/spin.webp" alt="The Lucky Charkhi: a prize wheel shaped like a charkhi, with today's jackpot kite and a 7-day streak" width="1000" height="637" loading="lazy" /></div>
+        <div>
+          <span class="eyebrow">Every day</span>
+          <h2>Spin the <em>Lucky Charkhi</em></h2>
+          <p class="lead">A free spin every day, and two more with a video. It ticks past every prize and slows down until it stops.</p>
+          <ul class="ticks">
+            <li><b>A new jackpot kite every day,</b> yours forever if you land on it.</li>
+            <li><b>Spin 7 days in a row</b> for a golden spin: every prize doubled.</li>
+            <li><b>The odds are shown</b> right on the wheel.</li>
+          </ul>
         </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Make your <em>patang</em> yours</h2>
-        <p class="lead">Earn coins by playing and spend them in the shop. Everything is earned in the game.</p>
+        <span class="eyebrow">And more</span>
+        <h2>More ways to <em>fight</em></h2>
+        <p class="lead">Fights come with different goals: cut a set number of kites, loot falling ones, beat the clock, survive, or fly one kite with no spare.</p>
         <div class="grid3">
-          <article class="card"><div class="ic">🪁</div><h3>26 kites, 5 shapes</h3><p>Patang, Guddi, Pari, Dedh Kanni and Tukkal, each flying differently. Paint your own with 16 colours.</p></article>
-          <article class="card"><div class="ic">🧵</div><h3>13 manjhas, 5 charkhis</h3><p>From Cotton Sutta to Heera Manjha. Sharper manjha cuts faster; a better charkhi lets out line faster.</p></article>
-          <article class="card"><div class="ic">🏠</div><h3>Your rooftop</h3><p>Decorate your terrace with pots, bunting, a jhanda, lights and a speaker.</p></article>
-          <article class="card"><div class="ic">✅</div><h3>Daily missions</h3><p>Three new missions every day, plus achievements for the long run.</p></article>
-          <article class="card"><div class="ic">🎟️</div><h3>Free Patang Pass</h3><p>30 tiers of rewards every season, free for everyone.</p></article>
-          <article class="card"><div class="ic">🎡</div><h3>Lucky Charkhi</h3><p>A free spin every day for coins, XP or a kite to try.</p></article>
+          <article class="card"><div class="ic b">📅</div><h3>Daily</h3><p>A new challenge fight and three missions every day, plus achievements for the long run.</p></article>
+          <article class="card"><div class="ic o">⭐</div><h3>Uttarayan Utsav</h3><p>From 7 to 21 January: a packed Ahmedabad sky, an event cut counter and a festival kite to win.</p></article>
+          <article class="card"><div class="ic v">🎟️</div><h3>Free Patang Pass</h3><p>30 tiers of rewards every season, free for everyone.</p></article>
+          <article class="card"><div class="ic f">🦅</div><h3>Baaz and hunters</h3><p>Cut too many kites and the mohalla notices. Expert flyers come hunting for you.</p></article>
+          <article class="card"><div class="ic g">🌬️</div><h3>Weather</h3><p>Gusts, lulls and wind shifts that last minutes change how your kite flies and how a pech goes.</p></article>
+          <article class="card"><div class="ic f">🎤</div><h3>Your own shouts</h3><p>Record your own "Kai Po Che!" and "Lapet!" and hear them every time you cut a kite. They stay on your phone.</p></article>
         </div>
       </div>
     </section>
@@ -206,8 +300,9 @@
     <section class="alt">
       <div class="wrap two">
         <div>
+          <span class="eyebrow">Bhasha</span>
           <h2>Play in <em>your language</em></h2>
-          <p class="lead">Rivals shout what flyers really shout in each city.</p>
+          <p class="lead">The rooftops shout what flyers really shout in each city, with a music system thumping on the next terrace and pipudis all around.</p>
           <div class="langs">
             <div class="lang"><b>English</b></div>
             <div class="lang"><b>हिन्दी</b><span>बो काटा!</span></div>
@@ -223,10 +318,18 @@
           <dl>
             <div><dt>Free to play</dt><dd>The game is supported by ads. Reward videos are always your choice.</dd></div>
             <div><dt>No account</dt><dd>No sign-up, and your progress stays on your phone.</dd></div>
-            <div><dt>Learn in two minutes</dt><dd>A short first lesson teaches the moves; new features open up step by step, each with a quick tip.</dd></div>
+            <div><dt>Learn in two minutes</dt><dd>A short first lesson with a ghost hand shows every move.</dd></div>
             <div><dt>Just for fun</dt><dd>No real money: coins have no cash value and can't be bought or cashed out.</dd></div>
           </dl>
         </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="wrap">
+        <h2>The sky is <em>waiting</em></h2>
+        <p class="lead" style="margin: 0 auto 26px">Patang Baaz is coming to Google Play for Android, just in time for Uttarayan.</p>
+        <div class="cta"><span class="btn fire">▶ Coming soon<small>on Google Play</small></span></div>
       </div>
     </section>
   </main>
